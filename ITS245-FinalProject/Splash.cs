@@ -17,8 +17,8 @@ namespace ITS245_FinalProject
 
         private void btn_GoToLogin_Click(object sender, EventArgs e)
         {
-            //Login loginForm = new Login();
-            //loginForm.Show();
+            Form form = new Login();
+            form.Show();
             this.Hide();
         }
     }
