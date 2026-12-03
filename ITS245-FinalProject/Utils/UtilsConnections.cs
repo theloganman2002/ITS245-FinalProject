@@ -9,7 +9,7 @@ namespace ITS245_FinalProject.Utils
     {
         public static MySqlConnection MakeConnectionLocal()
         {
-            string connStr = "server=127.0.0.1;" +
+            string connStr = "server=localhost;" +
                 "port=3306;" +
                 "user=root;" +
                 "password=password;" +

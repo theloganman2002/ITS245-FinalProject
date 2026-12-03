@@ -20,6 +20,11 @@ namespace ITS245_FinalProject
         {
             InitializeComponent();
         }
+        public PatientSelectionForm(Form f)
+        {
+            InitializeComponent();
+            f.Close();
+        }
 
         private void PatientSelectionForm_Load(object sender, EventArgs e)
         {
