@@ -20,6 +20,7 @@ namespace ITS245_FinalProject
         {
             InitializeComponent();
         }
+
         public PatientSelectionForm(Form f)
         {
             InitializeComponent();
