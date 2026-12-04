@@ -30,10 +30,10 @@
         {
             dataGridView1 = new DataGridView();
             panel1 = new Panel();
-            button1 = new Button();
-            button2 = new Button();
-            button3 = new Button();
             button4 = new Button();
+            button3 = new Button();
+            button2 = new Button();
+            button1 = new Button();
             lbl_Patient = new Label();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             panel1.SuspendLayout();
@@ -62,23 +62,14 @@
             panel1.Size = new Size(273, 321);
             panel1.TabIndex = 1;
             // 
-            // button1
+            // button4
             // 
-            button1.Location = new Point(3, 3);
-            button1.Name = "button1";
-            button1.Size = new Size(267, 56);
-            button1.TabIndex = 0;
-            button1.Text = "button1";
-            button1.UseVisualStyleBackColor = true;
-            // 
-            // button2
-            // 
-            button2.Location = new Point(3, 65);
-            button2.Name = "button2";
-            button2.Size = new Size(267, 56);
-            button2.TabIndex = 1;
-            button2.Text = "button2";
-            button2.UseVisualStyleBackColor = true;
+            button4.Location = new Point(3, 189);
+            button4.Name = "button4";
+            button4.Size = new Size(267, 56);
+            button4.TabIndex = 3;
+            button4.Text = "button4";
+            button4.UseVisualStyleBackColor = true;
             // 
             // button3
             // 
@@ -89,14 +80,23 @@
             button3.Text = "button3";
             button3.UseVisualStyleBackColor = true;
             // 
-            // button4
+            // button2
             // 
-            button4.Location = new Point(3, 189);
-            button4.Name = "button4";
-            button4.Size = new Size(267, 56);
-            button4.TabIndex = 3;
-            button4.Text = "button4";
-            button4.UseVisualStyleBackColor = true;
+            button2.Location = new Point(3, 65);
+            button2.Name = "button2";
+            button2.Size = new Size(267, 56);
+            button2.TabIndex = 1;
+            button2.Text = "button2";
+            button2.UseVisualStyleBackColor = true;
+            // 
+            // button1
+            // 
+            button1.Location = new Point(3, 3);
+            button1.Name = "button1";
+            button1.Size = new Size(267, 56);
+            button1.TabIndex = 0;
+            button1.Text = "button1";
+            button1.UseVisualStyleBackColor = true;
             // 
             // lbl_Patient
             // 
@@ -117,6 +117,7 @@
             Controls.Add(dataGridView1);
             Name = "PatientSelectionForm";
             Text = "PatientSelectionForm";
+            Load += PatientSelectionForm_Load;
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             panel1.ResumeLayout(false);
             ResumeLayout(false);
