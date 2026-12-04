@@ -41,6 +41,35 @@ namespace ITS245_FinalProject
             {
                 MessageBox.Show(ex.Message);
             }
+
+            dataGridView1.Columns["PatientID"].Visible = false;
+        }
+
+        private void dataGridView1_RowHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        {
+            int rowIndex = dataGridView1.CurrentCell.RowIndex;
+            string PIDStr = dataGridView1.Rows[rowIndex].Cells["PatientID"].Value.ToString();
+            int.TryParse(PIDStr, out int pid);
+            Global.PID = pid;
+            Global.FirstName = dataGridView1.Rows[rowIndex].Cells["PtFirstName"].Value.ToString();
+            Global.LastName = dataGridView1.Rows[rowIndex].Cells["PtLastName"].Value.ToString();
+            lbl_Patient.Text = Global.PID.ToString() + ", " +
+                Global.FirstName + " " + Global.LastName;
+        }
+
+        private void btn_Demographics_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                Form form = new Form2();
+                form.Show();
+                this.Hide();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+            
         }
     }
 }

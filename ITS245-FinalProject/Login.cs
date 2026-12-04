@@ -26,7 +26,7 @@ namespace ITS245_FinalProject
                 }
                 else if (tb_User.Text == "admin" && tb_Password.Text == "password")
                 {
-                    MessageBox.Show("Login successful!");
+                    //MessageBox.Show("Login successful!");
                     Form form = new PatientSelectionForm();
                     form.Show();
                     this.Hide();

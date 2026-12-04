@@ -33,7 +33,7 @@
             button4 = new Button();
             button3 = new Button();
             button2 = new Button();
-            button1 = new Button();
+            btn_Demographics = new Button();
             lbl_Patient = new Label();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             panel1.SuspendLayout();
@@ -50,13 +50,14 @@
             dataGridView1.RowHeadersWidth = 62;
             dataGridView1.Size = new Size(497, 321);
             dataGridView1.TabIndex = 0;
+            dataGridView1.RowHeaderMouseClick += dataGridView1_RowHeaderMouseClick;
             // 
             // panel1
             // 
             panel1.Controls.Add(button4);
             panel1.Controls.Add(button3);
             panel1.Controls.Add(button2);
-            panel1.Controls.Add(button1);
+            panel1.Controls.Add(btn_Demographics);
             panel1.Location = new Point(515, 12);
             panel1.Name = "panel1";
             panel1.Size = new Size(273, 321);
@@ -89,14 +90,16 @@
             button2.Text = "button2";
             button2.UseVisualStyleBackColor = true;
             // 
-            // button1
+            // btn_Demographics
             // 
-            button1.Location = new Point(3, 3);
-            button1.Name = "button1";
-            button1.Size = new Size(267, 56);
-            button1.TabIndex = 0;
-            button1.Text = "button1";
-            button1.UseVisualStyleBackColor = true;
+            btn_Demographics.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            btn_Demographics.Location = new Point(3, 3);
+            btn_Demographics.Name = "btn_Demographics";
+            btn_Demographics.Size = new Size(267, 56);
+            btn_Demographics.TabIndex = 0;
+            btn_Demographics.Text = "Demographics";
+            btn_Demographics.UseVisualStyleBackColor = true;
+            btn_Demographics.Click += btn_Demographics_Click;
             // 
             // lbl_Patient
             // 
@@ -128,7 +131,7 @@
 
         private DataGridView dataGridView1;
         private Panel panel1;
-        private Button button1;
+        private Button btn_Demographics;
         private Button button4;
         private Button button3;
         private Button button2;
