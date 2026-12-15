@@ -99,5 +99,19 @@ namespace ITS245_FinalProject
                 MessageBox.Show(ex.Message);
             }
         }
+
+        private void btn_Allergies_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                Form form = new Allergies();
+                form.Show();
+                this.Hide();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
     }
 }

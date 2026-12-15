@@ -17,7 +17,8 @@ namespace ITS245_FinalProject
 
         private void btn_GoToLogin_Click(object sender, EventArgs e)
         {
-            Form form = new Login();
+            // Change back to Login form
+            Form form = new PatientSelection();
             form.Show();
             this.Hide();
         }

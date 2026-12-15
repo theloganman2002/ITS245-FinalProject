@@ -50,40 +50,42 @@
             dataGridView1.Name = "dataGridView1";
             dataGridView1.ReadOnly = true;
             dataGridView1.RowHeadersWidth = 62;
-            dataGridView1.Size = new Size(348, 193);
+            dataGridView1.Size = new Size(409, 414);
             dataGridView1.TabIndex = 0;
             dataGridView1.RowHeaderMouseClick += dataGridView1_RowHeaderMouseClick;
             // 
             // panel1
             // 
+            panel1.BackColor = SystemColors.ControlLight;
             panel1.Controls.Add(btn_Allergies);
             panel1.Controls.Add(btn_GenMedH);
             panel1.Controls.Add(btn_Problems);
             panel1.Controls.Add(btn_Demographics);
-            panel1.Location = new Point(360, 7);
+            panel1.Location = new Point(422, 7);
             panel1.Margin = new Padding(2);
             panel1.Name = "panel1";
-            panel1.Size = new Size(191, 193);
+            panel1.Size = new Size(230, 258);
             panel1.TabIndex = 1;
             // 
             // btn_Allergies
             // 
             btn_Allergies.Font = new Font("Segoe UI", 10F);
-            btn_Allergies.Location = new Point(2, 113);
+            btn_Allergies.Location = new Point(2, 221);
             btn_Allergies.Margin = new Padding(2);
             btn_Allergies.Name = "btn_Allergies";
-            btn_Allergies.Size = new Size(187, 34);
+            btn_Allergies.Size = new Size(226, 34);
             btn_Allergies.TabIndex = 3;
             btn_Allergies.Text = "Allergies";
             btn_Allergies.UseVisualStyleBackColor = true;
+            btn_Allergies.Click += btn_Allergies_Click;
             // 
             // btn_GenMedH
             // 
             btn_GenMedH.Font = new Font("Segoe UI", 10F);
-            btn_GenMedH.Location = new Point(2, 76);
+            btn_GenMedH.Location = new Point(2, 148);
             btn_GenMedH.Margin = new Padding(2);
             btn_GenMedH.Name = "btn_GenMedH";
-            btn_GenMedH.Size = new Size(187, 34);
+            btn_GenMedH.Size = new Size(226, 33);
             btn_GenMedH.TabIndex = 2;
             btn_GenMedH.Text = "General Med History";
             btn_GenMedH.UseVisualStyleBackColor = true;
@@ -92,10 +94,10 @@
             // btn_Problems
             // 
             btn_Problems.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btn_Problems.Location = new Point(2, 39);
+            btn_Problems.Location = new Point(2, 76);
             btn_Problems.Margin = new Padding(2);
             btn_Problems.Name = "btn_Problems";
-            btn_Problems.Size = new Size(187, 34);
+            btn_Problems.Size = new Size(226, 33);
             btn_Problems.TabIndex = 1;
             btn_Problems.Text = "Problems List";
             btn_Problems.UseVisualStyleBackColor = true;
@@ -104,10 +106,10 @@
             // btn_Demographics
             // 
             btn_Demographics.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btn_Demographics.Location = new Point(2, 2);
+            btn_Demographics.Location = new Point(2, 3);
             btn_Demographics.Margin = new Padding(2);
             btn_Demographics.Name = "btn_Demographics";
-            btn_Demographics.Size = new Size(187, 34);
+            btn_Demographics.Size = new Size(226, 33);
             btn_Demographics.TabIndex = 0;
             btn_Demographics.Text = "Demographics";
             btn_Demographics.UseVisualStyleBackColor = true;
@@ -116,7 +118,7 @@
             // lbl_Patient
             // 
             lbl_Patient.AutoSize = true;
-            lbl_Patient.Location = new Point(84, 233);
+            lbl_Patient.Location = new Point(494, 337);
             lbl_Patient.Margin = new Padding(2, 0, 2, 0);
             lbl_Patient.Name = "lbl_Patient";
             lbl_Patient.Size = new Size(38, 15);
@@ -127,23 +129,24 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            label1.Location = new Point(12, 229);
+            label1.Location = new Point(422, 332);
             label1.Name = "label1";
             label1.Size = new Size(67, 20);
             label1.TabIndex = 5;
             label1.Text = "Patient: ";
             // 
-            // PatientSelectionForm
+            // PatientSelection
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(560, 270);
+            BackColor = SystemColors.GradientInactiveCaption;
+            ClientSize = new Size(658, 432);
             Controls.Add(label1);
             Controls.Add(lbl_Patient);
             Controls.Add(panel1);
             Controls.Add(dataGridView1);
             Margin = new Padding(2);
-            Name = "PatientSelectionForm";
+            Name = "PatientSelection";
             Text = "PatientSelectionForm";
             Load += PatientSelectionForm_Load;
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();

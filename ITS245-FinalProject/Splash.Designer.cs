@@ -36,18 +36,20 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 20F, FontStyle.Bold);
-            label1.Location = new Point(45, 115);
+            label1.Location = new Point(32, 69);
+            label1.Margin = new Padding(2, 0, 2, 0);
             label1.Name = "label1";
-            label1.Size = new Size(718, 54);
+            label1.Size = new Size(490, 37);
             label1.TabIndex = 0;
             label1.Text = "Medical Record Dabase Access Client";
             // 
             // btn_GoToLogin
             // 
             btn_GoToLogin.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            btn_GoToLogin.Location = new Point(280, 260);
+            btn_GoToLogin.Location = new Point(200, 150);
+            btn_GoToLogin.Margin = new Padding(2);
             btn_GoToLogin.Name = "btn_GoToLogin";
-            btn_GoToLogin.Size = new Size(213, 58);
+            btn_GoToLogin.Size = new Size(149, 35);
             btn_GoToLogin.TabIndex = 1;
             btn_GoToLogin.Text = "Go To Login";
             btn_GoToLogin.UseVisualStyleBackColor = true;
@@ -55,11 +57,13 @@
             // 
             // Splash
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            BackColor = SystemColors.GradientInactiveCaption;
+            ClientSize = new Size(560, 270);
             Controls.Add(btn_GoToLogin);
             Controls.Add(label1);
+            Margin = new Padding(2);
             Name = "Splash";
             Text = "Splash";
             ResumeLayout(false);
