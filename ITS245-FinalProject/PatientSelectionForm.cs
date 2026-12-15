@@ -69,7 +69,35 @@ namespace ITS245_FinalProject
             {
                 MessageBox.Show(ex.Message);
             }
-            
+
+        }
+
+        private void btn_Problems_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                Form form = new ProblemsListForm();
+                form.Show();
+                this.Hide();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+
+        private void btn_GenMedH_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                Form form = new GeneralMedicalHistoryForm();
+                form.Show();
+                this.Hide();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
         }
     }
 }
