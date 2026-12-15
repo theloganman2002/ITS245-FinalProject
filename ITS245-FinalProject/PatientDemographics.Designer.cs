@@ -1,6 +1,6 @@
 ﻿namespace ITS245_FinalProject
 {
-    partial class Form2
+    partial class PatientDemographics
     {
         /// <summary>
         /// Required designer variable.

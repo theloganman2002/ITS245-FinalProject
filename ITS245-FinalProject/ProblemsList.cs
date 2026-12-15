@@ -8,9 +8,9 @@ using System.Windows.Forms;
 
 namespace ITS245_FinalProject
 {
-    public partial class ProblemsListForm : Form
+    public partial class ProblemsList : Form
     {
-        public ProblemsListForm()
+        public ProblemsList()
         {
             InitializeComponent();
         }

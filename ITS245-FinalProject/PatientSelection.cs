@@ -11,17 +11,17 @@ using System.Windows.Forms;
 
 namespace ITS245_FinalProject
 {
-    public partial class PatientSelectionForm : Form
+    public partial class PatientSelection : Form
     {
         MySqlConnection conn;
         DataTable dt;
 
-        public PatientSelectionForm()
+        public PatientSelection()
         {
             InitializeComponent();
         }
 
-        public PatientSelectionForm(Form f)
+        public PatientSelection(Form f)
         {
             InitializeComponent();
             f.Close();
@@ -61,7 +61,7 @@ namespace ITS245_FinalProject
         {
             try
             {
-                Form form = new Form2();
+                Form form = new PatientDemographics();
                 form.Show();
                 this.Hide();
             }
@@ -76,7 +76,7 @@ namespace ITS245_FinalProject
         {
             try
             {
-                Form form = new ProblemsListForm();
+                Form form = new ProblemsList();
                 form.Show();
                 this.Hide();
             }
@@ -90,7 +90,7 @@ namespace ITS245_FinalProject
         {
             try
             {
-                Form form = new GeneralMedicalHistoryForm();
+                Form form = new GeneralMedicalHistory();
                 form.Show();
                 this.Hide();
             }

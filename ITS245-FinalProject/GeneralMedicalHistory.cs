@@ -8,9 +8,9 @@ using System.Windows.Forms;
 
 namespace ITS245_FinalProject
 {
-    public partial class Form2 : Form
+    public partial class GeneralMedicalHistory : Form
     {
-        public Form2()
+        public GeneralMedicalHistory()
         {
             InitializeComponent();
         }
