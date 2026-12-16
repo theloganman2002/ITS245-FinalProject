@@ -114,10 +114,10 @@ namespace ITS245_FinalProject
             tb_ClinicalStatus.ReadOnly = true;
             tb_VerificationStatus.ReadOnly = true;
             tb_OnsetNote.ReadOnly = true;
-            tb_OnsetDate.ReadOnly = true;
-            tb_ResolutionDate.ReadOnly = true;
+            dtp_OnsetDate.Enabled = false;
+            dtp_ResolutionDate.Enabled = false;
             tb_ProviderID.ReadOnly = true;
-            tb_RecordDateTime.ReadOnly = true;
+            dtp_RecordDateTime.Enabled = false;
         }
 
         private void UnlockControls()
@@ -128,10 +128,10 @@ namespace ITS245_FinalProject
             tb_ClinicalStatus.ReadOnly = false;
             tb_VerificationStatus.ReadOnly = false;
             tb_OnsetNote.ReadOnly = false;
-            tb_OnsetDate.ReadOnly = false;
-            tb_ResolutionDate.ReadOnly = false;
+            dtp_OnsetDate.Enabled = true;
+            dtp_ResolutionDate.Enabled = true;
             tb_ProviderID.ReadOnly = false;
-            tb_RecordDateTime.ReadOnly = false;
+            dtp_RecordDateTime.Enabled = true;
         }
 
         private void ClearFields()
@@ -142,10 +142,10 @@ namespace ITS245_FinalProject
             tb_ClinicalStatus.Text = "";
             tb_VerificationStatus.Text = "";
             tb_OnsetNote.Text = "";
-            tb_OnsetDate.Text = "";
-            tb_ResolutionDate.Text = "";
+            dtp_OnsetDate.Checked = false;
+            dtp_ResolutionDate.Checked = false;
             tb_ProviderID.Text = "";
-            tb_RecordDateTime.Text = "";
+            dtp_RecordDateTime.Checked = false;
         }
 
         private void dataGridView1_RowHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
@@ -160,10 +160,18 @@ namespace ITS245_FinalProject
             tb_ClinicalStatus.Text = row["ClinicalStatus"].ToString();
             tb_VerificationStatus.Text = row["VerificationStatus"].ToString();
             tb_OnsetNote.Text = row["OnsetNote"].ToString();
-            tb_OnsetDate.Text = row["OnsetDate"].ToString();
-            tb_ResolutionDate.Text = row["ResolutionDate"].ToString();
+            // Set the Checked property of the DateTimePickers based on whether the corresponding date values are null
+            dtp_OnsetDate.Checked = row["OnsetDate"] != DBNull.Value;
+            // If the date values are not null, set the Value property of the DateTimePickers to the corresponding date values
+            if (dtp_OnsetDate.Checked)
+                dtp_OnsetDate.Value = Convert.ToDateTime(row["OnsetDate"]);
+            dtp_ResolutionDate.Checked = row["ResolutionDate"] != DBNull.Value;
+            if (dtp_ResolutionDate.Checked)
+                dtp_ResolutionDate.Value = Convert.ToDateTime(row["ResolutionDate"]);
             tb_ProviderID.Text = row["RecordedByProviderID"].ToString();
-            tb_RecordDateTime.Text = row["RecordedDateTime"].ToString();
+            dtp_RecordDateTime.Checked = row["RecordedDateTime"] != DBNull.Value;
+            if (dtp_RecordDateTime.Checked)
+                dtp_RecordDateTime.Value = Convert.ToDateTime(row["RecordedDateTime"]);
         }
 
         private void btn_Add_Click(object sender, EventArgs e)
@@ -212,7 +220,7 @@ namespace ITS245_FinalProject
             FormMode = 0; // View mode
             LockControls();
             ClearFields();
-            // Refresh the DataGridView to show the original data
+            // Refresh the DataGridView
             using (var connection = UtilsConnections.MakeConnectionLocal())
             {
                 dt = UtilsProblem.GetAllProblemsSP(connection);
@@ -222,6 +230,10 @@ namespace ITS245_FinalProject
 
         private void btn_Save_Click(object sender, EventArgs e)
         {
+            DateTime? onsetDate = dtp_OnsetDate.Checked ? dtp_OnsetDate.Value.Date : null;
+            DateTime? resolutionDate = dtp_ResolutionDate.Checked ? dtp_ResolutionDate.Value.Date : null;
+            DateTime? recordedDateTime = dtp_RecordDateTime.Checked ? dtp_RecordDateTime.Value : null;
+
             if (FormMode == 1) // Add Mode
             {
                 try
@@ -237,12 +249,21 @@ namespace ITS245_FinalProject
                             ClinicalStatus = tb_ClinicalStatus.Text,
                             VerificationStatus = tb_VerificationStatus.Text,
                             OnsetNote = tb_OnsetNote.Text,
-                            OnsetDate = tb_OnsetDate.Text,
-                            ResolutionDate = tb_ResolutionDate.Text,
+                            OnsetDate = onsetDate,
+                            ResolutionDate = resolutionDate,
+                            // Set RecordedByProviderID and RecordedDateTime based on user input
+                            // Use int.TryParse to safely parse the provider ID, defaulting to 0 if parsing fails
                             RecordedByProviderID = int.TryParse(tb_ProviderID.Text, out int providerID) ? providerID : 0,
-                            RecordedDateTime = tb_RecordDateTime.Text
+                            RecordedDateTime = recordedDateTime
                         };
                         UtilsProblem.InsertProblemSP(conn, newProblem);
+
+                        // Refresh the DataGridView
+                        using (var connection = UtilsConnections.MakeConnectionLocal())
+                        {
+                            dt = UtilsProblem.GetAllProblemsSP(connection);
+                            dataGridView1.DataSource = dt;
+                        }
                     }
                 }
                 catch (Exception ex)
@@ -259,6 +280,8 @@ namespace ITS245_FinalProject
                         Problem updatedProblem = new Problem
                         {
                             PatientID = Global.PID,
+                            // Get the ProblemID from the selected row in the DataGridView
+                            // Ensure that a row is selected before attempting to access it
                             ProblemID = Convert.ToInt32(dataGridView1.CurrentRow.Cells["ProblemID"].Value),
                             ProblemDescription = tb_ProbDescription.Text,
                             ProblemCode = tb_ProbCode.Text,
@@ -266,12 +289,19 @@ namespace ITS245_FinalProject
                             ClinicalStatus = tb_ClinicalStatus.Text,
                             VerificationStatus = tb_VerificationStatus.Text,
                             OnsetNote = tb_OnsetNote.Text,
-                            OnsetDate = tb_OnsetDate.Text,
-                            ResolutionDate = tb_ResolutionDate.Text,
+                            OnsetDate = onsetDate,
+                            ResolutionDate = resolutionDate,
                             RecordedByProviderID = int.TryParse(tb_ProviderID.Text, out int providerID) ? providerID : 0,
-                            RecordedDateTime = tb_RecordDateTime.Text
+                            RecordedDateTime = recordedDateTime
                         };
                         UtilsProblem.UpdateProblemSP(conn, updatedProblem);
+
+                        // Refresh the DataGridView
+                        using (var connection = UtilsConnections.MakeConnectionLocal())
+                        {
+                            dt = UtilsProblem.GetAllProblemsSP(connection);
+                            dataGridView1.DataSource = dt;
+                        }
                     }
                 }
                 catch (Exception ex)

@@ -14,10 +14,10 @@ namespace ITS245_FinalProject.Models
         public string ClinicalStatus { get; set; }
         public string VerificationStatus { get; set; }
         public string OnsetNote { get; set; }
-        public string OnsetDate { get; set; }
-        public string ResolutionDate { get; set; }
+        public DateTime? OnsetDate { get; set; }
+        public DateTime? ResolutionDate { get; set; }
         public int RecordedByProviderID { get; set; }
-        public string RecordedDateTime { get; set; }
+        public DateTime? RecordedDateTime { get; set; }
         public bool deleted { get; set; }
     }
 }

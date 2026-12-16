@@ -55,13 +55,13 @@
             label7 = new Label();
             label8 = new Label();
             label9 = new Label();
-            tb_OnsetDate = new TextBox();
+            dtp_OnsetDate = new DateTimePicker();
             label10 = new Label();
-            tb_ResolutionDate = new TextBox();
+            dtp_ResolutionDate = new DateTimePicker();
             label11 = new Label();
             tb_ProviderID = new TextBox();
             label12 = new Label();
-            tb_RecordDateTime = new TextBox();
+            dtp_RecordDateTime = new DateTimePicker();
             panel3 = new Panel();
             label13 = new Label();
             panel1.SuspendLayout();
@@ -92,7 +92,7 @@
             btn_Undo.TabIndex = 4;
             btn_Undo.Text = "Undo";
             btn_Undo.UseVisualStyleBackColor = true;
-            btn_Undo.Click += this.btn_Undo_Click;
+            btn_Undo.Click += btn_Undo_Click;
             // 
             // btn_Delete
             // 
@@ -278,7 +278,7 @@
             tb_OnsetNote.Location = new Point(255, 24);
             tb_OnsetNote.Multiline = true;
             tb_OnsetNote.Name = "tb_OnsetNote";
-            tb_OnsetNote.Size = new Size(235, 58);
+            tb_OnsetNote.Size = new Size(290, 58);
             tb_OnsetNote.TabIndex = 25;
             // 
             // tb_VerificationStatus
@@ -331,12 +331,15 @@
             label9.TabIndex = 26;
             label9.Text = "Onset Date:";
             // 
-            // tb_OnsetDate
+            // dtp_OnsetDate
             // 
-            tb_OnsetDate.Location = new Point(330, 82);
-            tb_OnsetDate.Name = "tb_OnsetDate";
-            tb_OnsetDate.Size = new Size(160, 23);
-            tb_OnsetDate.TabIndex = 27;
+            dtp_OnsetDate.CustomFormat = "yyyy-MM-dd";
+            dtp_OnsetDate.Format = DateTimePickerFormat.Custom;
+            dtp_OnsetDate.Location = new Point(330, 82);
+            dtp_OnsetDate.Name = "dtp_OnsetDate";
+            dtp_OnsetDate.ShowCheckBox = true;
+            dtp_OnsetDate.Size = new Size(215, 23);
+            dtp_OnsetDate.TabIndex = 27;
             // 
             // label10
             // 
@@ -347,12 +350,15 @@
             label10.TabIndex = 28;
             label10.Text = "Resolution Date:";
             // 
-            // tb_ResolutionDate
+            // dtp_ResolutionDate
             // 
-            tb_ResolutionDate.Location = new Point(358, 107);
-            tb_ResolutionDate.Name = "tb_ResolutionDate";
-            tb_ResolutionDate.Size = new Size(132, 23);
-            tb_ResolutionDate.TabIndex = 29;
+            dtp_ResolutionDate.CustomFormat = "yyyy-MM-dd";
+            dtp_ResolutionDate.Format = DateTimePickerFormat.Custom;
+            dtp_ResolutionDate.Location = new Point(358, 107);
+            dtp_ResolutionDate.Name = "dtp_ResolutionDate";
+            dtp_ResolutionDate.ShowCheckBox = true;
+            dtp_ResolutionDate.Size = new Size(187, 23);
+            dtp_ResolutionDate.TabIndex = 29;
             // 
             // label11
             // 
@@ -367,7 +373,7 @@
             // 
             tb_ProviderID.Location = new Point(334, 130);
             tb_ProviderID.Name = "tb_ProviderID";
-            tb_ProviderID.Size = new Size(156, 23);
+            tb_ProviderID.Size = new Size(211, 23);
             tb_ProviderID.TabIndex = 31;
             // 
             // label12
@@ -375,27 +381,30 @@
             label12.AutoSize = true;
             label12.Location = new Point(255, 156);
             label12.Name = "label12";
-            label12.Size = new Size(88, 15);
+            label12.Size = new Size(120, 15);
             label12.TabIndex = 32;
-            label12.Text = "Date of Record:";
+            label12.Text = "Date/Time of Record:";
             // 
-            // tb_RecordDateTime
+            // dtp_RecordDateTime
             // 
-            tb_RecordDateTime.Location = new Point(358, 153);
-            tb_RecordDateTime.Name = "tb_RecordDateTime";
-            tb_RecordDateTime.Size = new Size(132, 23);
-            tb_RecordDateTime.TabIndex = 33;
+            dtp_RecordDateTime.CustomFormat = "yyyy-MM-dd HH:mm:ss";
+            dtp_RecordDateTime.Format = DateTimePickerFormat.Custom;
+            dtp_RecordDateTime.Location = new Point(376, 153);
+            dtp_RecordDateTime.Name = "dtp_RecordDateTime";
+            dtp_RecordDateTime.ShowCheckBox = true;
+            dtp_RecordDateTime.Size = new Size(169, 23);
+            dtp_RecordDateTime.TabIndex = 33;
             // 
             // panel3
             // 
             panel3.BackColor = SystemColors.InactiveCaption;
-            panel3.Controls.Add(tb_RecordDateTime);
+            panel3.Controls.Add(dtp_RecordDateTime);
             panel3.Controls.Add(label12);
             panel3.Controls.Add(tb_ProviderID);
             panel3.Controls.Add(label11);
-            panel3.Controls.Add(tb_ResolutionDate);
+            panel3.Controls.Add(dtp_ResolutionDate);
             panel3.Controls.Add(label10);
-            panel3.Controls.Add(tb_OnsetDate);
+            panel3.Controls.Add(dtp_OnsetDate);
             panel3.Controls.Add(label9);
             panel3.Controls.Add(tb_OnsetNote);
             panel3.Controls.Add(tb_VerificationStatus);
@@ -409,15 +418,15 @@
             panel3.Controls.Add(label5);
             panel3.Controls.Add(label4);
             panel3.Controls.Add(label3);
-            panel3.Location = new Point(83, 162);
+            panel3.Location = new Point(40, 155);
             panel3.Name = "panel3";
-            panel3.Size = new Size(495, 192);
+            panel3.Size = new Size(557, 192);
             panel3.TabIndex = 34;
             // 
             // label13
             // 
             label13.AutoSize = true;
-            label13.Location = new Point(83, 357);
+            label13.Location = new Point(40, 360);
             label13.Name = "label13";
             label13.Size = new Size(99, 15);
             label13.TabIndex = 35;
@@ -475,13 +484,13 @@
         private Label label7;
         private Label label8;
         private Label label9;
-        private TextBox tb_OnsetDate;
+        private DateTimePicker dtp_OnsetDate;
         private Label label10;
-        private TextBox tb_ResolutionDate;
+        private DateTimePicker dtp_ResolutionDate;
         private Label label11;
         private TextBox tb_ProviderID;
         private Label label12;
-        private TextBox tb_RecordDateTime;
+        private DateTimePicker dtp_RecordDateTime;
         private Panel panel3;
         private Label label13;
         private Button btn_Undo;
