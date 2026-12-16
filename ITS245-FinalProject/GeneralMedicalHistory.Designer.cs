@@ -172,6 +172,7 @@
             btn_Undo.TabIndex = 4;
             btn_Undo.Text = "Undo";
             btn_Undo.UseVisualStyleBackColor = true;
+            btn_Undo.Click += btn_Undo_Click;
             // 
             // btn_Delete
             // 
@@ -181,6 +182,7 @@
             btn_Delete.TabIndex = 3;
             btn_Delete.Text = "Delete";
             btn_Delete.UseVisualStyleBackColor = true;
+            btn_Delete.Click += btn_Delete_Click;
             // 
             // btn_Save
             // 
@@ -193,6 +195,7 @@
             btn_Save.TabIndex = 2;
             btn_Save.Text = "Save";
             btn_Save.UseVisualStyleBackColor = false;
+            btn_Save.Click += btn_Save_Click;
             // 
             // btn_Modify
             // 
@@ -203,6 +206,7 @@
             btn_Modify.TabIndex = 1;
             btn_Modify.Text = "Modify";
             btn_Modify.UseVisualStyleBackColor = true;
+            btn_Modify.Click += btn_Modify_Click;
             // 
             // btn_Add
             // 
@@ -213,6 +217,7 @@
             btn_Add.TabIndex = 0;
             btn_Add.Text = "Add";
             btn_Add.UseVisualStyleBackColor = true;
+            btn_Add.Click += btn_Add_Click;
             // 
             // panel4
             // 

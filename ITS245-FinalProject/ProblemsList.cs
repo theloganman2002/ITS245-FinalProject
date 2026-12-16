@@ -47,6 +47,7 @@ namespace ITS245_FinalProject
                 MessageBox.Show(ex.Message);
             }
 
+            FormMode = 0; // View mode
             LockControls();
         }
 
@@ -148,42 +149,68 @@ namespace ITS245_FinalProject
             dtp_RecordDateTime.Checked = false;
         }
 
-        private void dataGridView1_RowHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
+        private void PopulateFields(DataRow row)
         {
-            FormMode = 0; // View mode
-
-            int rowIndex = e.RowIndex;
-            DataRow row = dt.Rows[rowIndex];
             tb_ProbDescription.Text = row["ProblemDescription"].ToString();
             tb_ProbCode.Text = row["ProblemCode"].ToString();
             tb_ProbSeverity.Text = row["ProblemSeverity"].ToString();
             tb_ClinicalStatus.Text = row["ClinicalStatus"].ToString();
             tb_VerificationStatus.Text = row["VerificationStatus"].ToString();
             tb_OnsetNote.Text = row["OnsetNote"].ToString();
-            // Set the Checked property of the DateTimePickers based on whether the corresponding date values are null
-            dtp_OnsetDate.Checked = row["OnsetDate"] != DBNull.Value;
-            // If the date values are not null, set the Value property of the DateTimePickers to the corresponding date values
-            if (dtp_OnsetDate.Checked)
-                dtp_OnsetDate.Value = Convert.ToDateTime(row["OnsetDate"]);
-            dtp_ResolutionDate.Checked = row["ResolutionDate"] != DBNull.Value;
-            if (dtp_ResolutionDate.Checked)
-                dtp_ResolutionDate.Value = Convert.ToDateTime(row["ResolutionDate"]);
             tb_ProviderID.Text = row["RecordedByProviderID"].ToString();
-            dtp_RecordDateTime.Checked = row["RecordedDateTime"] != DBNull.Value;
-            if (dtp_RecordDateTime.Checked)
-                dtp_RecordDateTime.Value = Convert.ToDateTime(row["RecordedDateTime"]);
+
+            SetDate(dtp_OnsetDate, row["OnsetDate"]);
+            SetDate(dtp_ResolutionDate, row["ResolutionDate"]);
+            SetDate(dtp_RecordDateTime, row["RecordedDateTime"]);
+        }
+
+        private void dataGridView1_SelectionChanged(object sender, EventArgs e)
+        {
+            if (dataGridView1.SelectedRows.Count == 0) return;
+            if (FormMode == 1 || FormMode == 2) return; // don't overwrite while adding/editing
+
+            DataRow row = ((DataRowView)dataGridView1.SelectedRows[0].DataBoundItem).Row;
+            PopulateFields(row);
+        }
+
+        private void SetDate(DateTimePicker dtp, object value)
+        {
+            if (value == DBNull.Value)
+            {
+                dtp.Checked = false;
+            }
+            else
+            {
+                dtp.Value = Convert.ToDateTime(value);
+                dtp.Checked = true;
+            }
+        }
+
+        private void dataGridView1_DataBindingComplete(object sender, DataGridViewBindingCompleteEventArgs e)
+        {
+            dataGridView1.ClearSelection();
+            dataGridView1.CurrentCell = null;
+            ClearFields();
         }
 
         private void btn_Add_Click(object sender, EventArgs e)
         {
             FormMode = 1; // Add mode
-            UnlockControls();
             ClearFields();
+            UnlockControls();
         }
 
         private void btn_Modify_Click(object sender, EventArgs e)
         {
+            if (dataGridView1.SelectedRows.Count == 0)
+            {
+                MessageBox.Show("Please select a record to modify.");
+                return;
+            }
+
+            DataRow row = ((DataRowView)dataGridView1.SelectedRows[0].DataBoundItem).Row;
             FormMode = 2; // Modify mode
+            PopulateFields(row);
             UnlockControls();
         }
 
@@ -286,7 +313,7 @@ namespace ITS245_FinalProject
                             PatientID = Global.PID,
                             // Get the ProblemID from the selected row in the DataGridView
                             // Ensure that a row is selected before attempting to access it
-                            ProblemID = Convert.ToInt32(dataGridView1.CurrentRow.Cells["ProblemID"].Value),
+                            ProblemID = Convert.ToInt32(((DataRowView)dataGridView1.SelectedRows[0].DataBoundItem)["ProblemID"]),
                             ProblemDescription = tb_ProbDescription.Text,
                             ProblemCode = tb_ProbCode.Text,
                             ProblemSeverity = tb_ProbSeverity.Text,
@@ -327,7 +354,7 @@ namespace ITS245_FinalProject
                     }
 
                     // Get the ProblemID of the selected row
-                    int problemID = Convert.ToInt32(selectedRow["ProblemID"]);
+                    int problemID = Convert.ToInt32(((DataRowView)dataGridView1.SelectedRows[0].DataBoundItem)["ProblemID"]);
 
                     // Deletion confirmation
                     DialogResult result = MessageBox.Show(
@@ -336,7 +363,7 @@ namespace ITS245_FinalProject
                         MessageBoxButtons.YesNo, // buttons
                         MessageBoxIcon.Warning // icon
                         );
-                    
+
                     if (result == DialogResult.Yes)
                     {
                         // Call the utility method to delete the problem using the stored procedure
