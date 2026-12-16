@@ -57,6 +57,7 @@
             // panel1
             // 
             panel1.BackColor = SystemColors.ControlLight;
+            panel1.BorderStyle = BorderStyle.FixedSingle;
             panel1.Controls.Add(btn_Allergies);
             panel1.Controls.Add(btn_GenMedH);
             panel1.Controls.Add(btn_Problems);
@@ -121,9 +122,9 @@
             lbl_Patient.Location = new Point(494, 337);
             lbl_Patient.Margin = new Padding(2, 0, 2, 0);
             lbl_Patient.Name = "lbl_Patient";
-            lbl_Patient.Size = new Size(38, 15);
+            lbl_Patient.Size = new Size(112, 15);
             lbl_Patient.TabIndex = 4;
-            lbl_Patient.Text = "label1";
+            lbl_Patient.Text = "No patient selected.";
             // 
             // label1
             // 

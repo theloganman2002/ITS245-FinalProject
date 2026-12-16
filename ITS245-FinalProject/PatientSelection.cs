@@ -69,7 +69,6 @@ namespace ITS245_FinalProject
             {
                 MessageBox.Show(ex.Message);
             }
-
         }
 
         private void btn_Problems_Click(object sender, EventArgs e)
