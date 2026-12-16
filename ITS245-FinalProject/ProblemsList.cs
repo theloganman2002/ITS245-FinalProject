@@ -1,9 +1,11 @@
-﻿using ITS245_FinalProject.Utils;
+﻿using ITS245_FinalProject.Models;
+using ITS245_FinalProject.Utils;
 using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.Common;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
@@ -203,6 +205,82 @@ namespace ITS245_FinalProject
                 dt = UtilsProblem.GetAllProblemsSP(connection);
                 dataGridView1.DataSource = dt;
             }
+        }
+
+        private void btn_Undo_Click(object sender, EventArgs e)
+        {
+            FormMode = 0; // View mode
+            LockControls();
+            ClearFields();
+            // Refresh the DataGridView to show the original data
+            using (var connection = UtilsConnections.MakeConnectionLocal())
+            {
+                dt = UtilsProblem.GetAllProblemsSP(connection);
+                dataGridView1.DataSource = dt;
+            }
+        }
+
+        private void btn_Save_Click(object sender, EventArgs e)
+        {
+            if (FormMode == 1) // Add Mode
+            {
+                try
+                {
+                    using (conn = UtilsConnections.MakeConnectionLocal())
+                    {
+                        Problem newProblem = new Problem
+                        {
+                            PatientID = Global.PID,
+                            ProblemDescription = tb_ProbDescription.Text,
+                            ProblemCode = tb_ProbCode.Text,
+                            ProblemSeverity = tb_ProbSeverity.Text,
+                            ClinicalStatus = tb_ClinicalStatus.Text,
+                            VerificationStatus = tb_VerificationStatus.Text,
+                            OnsetNote = tb_OnsetNote.Text,
+                            OnsetDate = tb_OnsetDate.Text,
+                            ResolutionDate = tb_ResolutionDate.Text,
+                            RecordedByProviderID = int.TryParse(tb_ProviderID.Text, out int providerID) ? providerID : 0,
+                            RecordedDateTime = tb_RecordDateTime.Text
+                        };
+                        UtilsProblem.InsertProblemSP(conn, newProblem);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+            }
+            else if (FormMode == 2) // Modify Mode
+            {
+                try
+                {
+                    using (conn = UtilsConnections.MakeConnectionLocal())
+                    {
+                        Problem updatedProblem = new Problem
+                        {
+                            PatientID = Global.PID,
+                            ProblemID = Convert.ToInt32(dataGridView1.CurrentRow.Cells["ProblemID"].Value),
+                            ProblemDescription = tb_ProbDescription.Text,
+                            ProblemCode = tb_ProbCode.Text,
+                            ProblemSeverity = tb_ProbSeverity.Text,
+                            ClinicalStatus = tb_ClinicalStatus.Text,
+                            VerificationStatus = tb_VerificationStatus.Text,
+                            OnsetNote = tb_OnsetNote.Text,
+                            OnsetDate = tb_OnsetDate.Text,
+                            ResolutionDate = tb_ResolutionDate.Text,
+                            RecordedByProviderID = int.TryParse(tb_ProviderID.Text, out int providerID) ? providerID : 0,
+                            RecordedDateTime = tb_RecordDateTime.Text
+                        };
+                        UtilsProblem.UpdateProblemSP(conn, updatedProblem);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+            }
+            LockControls();
+            FormMode = 0;
         }
     }
 }

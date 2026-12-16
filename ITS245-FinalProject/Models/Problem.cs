@@ -4,9 +4,10 @@ using System.Text;
 
 namespace ITS245_FinalProject.Models
 {
-    internal class Problem
+    public class Problem
     {
         public int ProblemID { get; set; }
+        public int PatientID { get; set; }
         public string ProblemDescription { get; set; }
         public string ProblemCode { get; set; }
         public string ProblemSeverity { get; set; }
@@ -17,5 +18,6 @@ namespace ITS245_FinalProject.Models
         public string ResolutionDate { get; set; }
         public int RecordedByProviderID { get; set; }
         public string RecordedDateTime { get; set; }
+        public bool deleted { get; set; }
     }
 }

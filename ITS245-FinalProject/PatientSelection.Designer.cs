@@ -56,8 +56,7 @@
             // 
             // panel1
             // 
-            panel1.BackColor = SystemColors.ControlLight;
-            panel1.BorderStyle = BorderStyle.FixedSingle;
+            panel1.BackColor = SystemColors.InactiveCaption;
             panel1.Controls.Add(btn_Allergies);
             panel1.Controls.Add(btn_GenMedH);
             panel1.Controls.Add(btn_Problems);

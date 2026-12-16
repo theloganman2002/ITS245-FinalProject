@@ -30,6 +30,7 @@
         {
             panel1 = new Panel();
             btn_Undo = new Button();
+            btn_Delete = new Button();
             btn_Save = new Button();
             btn_Modify = new Button();
             btn_Add = new Button();
@@ -63,7 +64,6 @@
             tb_RecordDateTime = new TextBox();
             panel3 = new Panel();
             label13 = new Label();
-            btn_Delete = new Button();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             panel2.SuspendLayout();
@@ -92,6 +92,17 @@
             btn_Undo.TabIndex = 4;
             btn_Undo.Text = "Undo";
             btn_Undo.UseVisualStyleBackColor = true;
+            btn_Undo.Click += this.btn_Undo_Click;
+            // 
+            // btn_Delete
+            // 
+            btn_Delete.Location = new Point(248, 15);
+            btn_Delete.Name = "btn_Delete";
+            btn_Delete.Size = new Size(75, 23);
+            btn_Delete.TabIndex = 3;
+            btn_Delete.Text = "Delete";
+            btn_Delete.UseVisualStyleBackColor = true;
+            btn_Delete.Click += btn_Delete_Click;
             // 
             // btn_Save
             // 
@@ -103,6 +114,7 @@
             btn_Save.TabIndex = 2;
             btn_Save.Text = "Save";
             btn_Save.UseVisualStyleBackColor = false;
+            btn_Save.Click += btn_Save_Click;
             // 
             // btn_Modify
             // 
@@ -170,7 +182,7 @@
             // 
             // btn_PatientDemographics
             // 
-            btn_PatientDemographics.Location = new Point(11, 144);
+            btn_PatientDemographics.Location = new Point(11, 129);
             btn_PatientDemographics.Margin = new Padding(2, 1, 2, 1);
             btn_PatientDemographics.Name = "btn_PatientDemographics";
             btn_PatientDemographics.Size = new Size(101, 49);
@@ -181,10 +193,10 @@
             // 
             // btn_Allergies
             // 
-            btn_Allergies.Location = new Point(11, 108);
+            btn_Allergies.Location = new Point(11, 85);
             btn_Allergies.Margin = new Padding(2, 1, 2, 1);
             btn_Allergies.Name = "btn_Allergies";
-            btn_Allergies.Size = new Size(101, 22);
+            btn_Allergies.Size = new Size(101, 29);
             btn_Allergies.TabIndex = 2;
             btn_Allergies.Text = "Allergies";
             btn_Allergies.UseVisualStyleBackColor = true;
@@ -192,7 +204,7 @@
             // 
             // btn_Medications
             // 
-            btn_Medications.Location = new Point(11, 66);
+            btn_Medications.Location = new Point(11, 49);
             btn_Medications.Margin = new Padding(2, 1, 2, 1);
             btn_Medications.Name = "btn_Medications";
             btn_Medications.Size = new Size(101, 22);
@@ -203,7 +215,7 @@
             // 
             // btn_SelectPatient
             // 
-            btn_SelectPatient.Location = new Point(11, 22);
+            btn_SelectPatient.Location = new Point(11, 13);
             btn_SelectPatient.Margin = new Padding(2, 1, 2, 1);
             btn_SelectPatient.Name = "btn_SelectPatient";
             btn_SelectPatient.Size = new Size(101, 22);
@@ -411,17 +423,7 @@
             label13.TabIndex = 35;
             label13.Text = "* : Required fields";
             // 
-            // btn_Delete
-            // 
-            btn_Delete.Location = new Point(248, 15);
-            btn_Delete.Name = "btn_Delete";
-            btn_Delete.Size = new Size(75, 23);
-            btn_Delete.TabIndex = 3;
-            btn_Delete.Text = "Delete";
-            btn_Delete.UseVisualStyleBackColor = true;
-            btn_Delete.Click += btn_Delete_Click;
-            // 
-            // a
+            // ProblemsList
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
@@ -434,7 +436,7 @@
             Controls.Add(label1);
             Controls.Add(dataGridView1);
             Controls.Add(panel1);
-            Name = "a";
+            Name = "ProblemsList";
             Text = "ProblemsListForm";
             Load += ProblemsList_Load;
             panel1.ResumeLayout(false);

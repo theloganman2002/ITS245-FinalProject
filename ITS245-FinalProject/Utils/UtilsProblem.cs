@@ -27,7 +27,45 @@ namespace ITS245_FinalProject.Utils
             MySqlCommand cmd = new MySqlCommand(
                 "DeleteProblemSP", conn);
             cmd.CommandType = CommandType.StoredProcedure;
-            cmd.Parameters.AddWithValue("@problemID", problemID);
+            cmd.Parameters.AddWithValue("@PROBLEM_ID", problemID);
+            cmd.ExecuteNonQuery();
+        }
+
+        public static void UpdateProblemSP(MySqlConnection conn, Problem problem)
+        {
+            MySqlCommand cmd = new MySqlCommand(
+                "ModifyProblemSP", conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@PROBLEM_ID", problem.ProblemID);
+            cmd.Parameters.AddWithValue("@PROBLEM_DESCRIPTION", problem.ProblemDescription);
+            cmd.Parameters.AddWithValue("@PROBLEM_CODE", problem.ProblemCode);
+            cmd.Parameters.AddWithValue("@PROBLEM_SEVERITY", problem.ProblemSeverity);
+            cmd.Parameters.AddWithValue("@CLINICAL_STATUS", problem.ClinicalStatus);
+            cmd.Parameters.AddWithValue("@VERIFICATION_STATUS", problem.VerificationStatus);
+            cmd.Parameters.AddWithValue("@ONSET_NOTE", problem.OnsetNote);
+            cmd.Parameters.AddWithValue("@ONSET_DATE", problem.OnsetDate);
+            cmd.Parameters.AddWithValue("@RESOLUTION_DATE", problem.ResolutionDate);
+            cmd.Parameters.AddWithValue("@RECORDED_PROVIDER_ID", problem.RecordedByProviderID);
+            cmd.Parameters.AddWithValue("@RECORDED_DATE_TIME", problem.RecordedDateTime);
+            cmd.ExecuteNonQuery();
+        }
+
+        public static void InsertProblemSP(MySqlConnection conn, Problem problem)
+        {
+            MySqlCommand cmd = new MySqlCommand(
+                "AddProblemSP", conn);
+            cmd.CommandType = CommandType.StoredProcedure;
+            cmd.Parameters.AddWithValue("@pid", Global.PID);
+            cmd.Parameters.AddWithValue("@PROBLEM_DESCRIPTION", problem.ProblemDescription);
+            cmd.Parameters.AddWithValue("@PROBLEM_CODE", problem.ProblemCode);
+            cmd.Parameters.AddWithValue("@PROBLEM_SEVERITY", problem.ProblemSeverity);
+            cmd.Parameters.AddWithValue("@CLINICAL_STATUS", problem.ClinicalStatus);
+            cmd.Parameters.AddWithValue("@VERIFICATION_STATUS", problem.VerificationStatus);
+            cmd.Parameters.AddWithValue("@ONSET_NOTE", problem.OnsetNote);
+            cmd.Parameters.AddWithValue("@ONSET_DATE", problem.OnsetDate);
+            cmd.Parameters.AddWithValue("@RESOLUTION_DATE", problem.ResolutionDate);
+            cmd.Parameters.AddWithValue("@RECORDED_PROVIDER_ID", problem.RecordedByProviderID);
+            cmd.Parameters.AddWithValue("@RECORDED_DATE_TIME", problem.RecordedDateTime);
             cmd.ExecuteNonQuery();
         }
     }
