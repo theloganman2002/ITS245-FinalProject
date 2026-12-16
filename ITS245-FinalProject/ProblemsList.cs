@@ -92,7 +92,7 @@ namespace ITS245_FinalProject
             }
         }
 
-        private void btn_Medications_Click(object sender, EventArgs e)
+        private void btn_GenMedHistory_Click(object sender, EventArgs e)
         {
             try
             {

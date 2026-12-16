@@ -40,7 +40,7 @@
             panel2 = new Panel();
             btn_PatientDemographics = new Button();
             btn_Allergies = new Button();
-            btn_Medications = new Button();
+            btn_GenMedHistory = new Button();
             btn_SelectPatient = new Button();
             label3 = new Label();
             label4 = new Label();
@@ -175,7 +175,7 @@
             panel2.BackColor = SystemColors.InactiveCaption;
             panel2.Controls.Add(btn_PatientDemographics);
             panel2.Controls.Add(btn_Allergies);
-            panel2.Controls.Add(btn_Medications);
+            panel2.Controls.Add(btn_GenMedHistory);
             panel2.Controls.Add(btn_SelectPatient);
             panel2.Location = new Point(669, 155);
             panel2.Margin = new Padding(2, 1, 2, 1);
@@ -205,16 +205,16 @@
             btn_Allergies.UseVisualStyleBackColor = true;
             btn_Allergies.Click += btn_Allergies_Click;
             // 
-            // btn_Medications
+            // btn_GenMedHistory
             // 
-            btn_Medications.Location = new Point(11, 46);
-            btn_Medications.Margin = new Padding(2, 1, 2, 1);
-            btn_Medications.Name = "btn_Medications";
-            btn_Medications.Size = new Size(101, 53);
-            btn_Medications.TabIndex = 1;
-            btn_Medications.Text = "General Med History";
-            btn_Medications.UseVisualStyleBackColor = true;
-            btn_Medications.Click += btn_Medications_Click;
+            btn_GenMedHistory.Location = new Point(11, 46);
+            btn_GenMedHistory.Margin = new Padding(2, 1, 2, 1);
+            btn_GenMedHistory.Name = "btn_GenMedHistory";
+            btn_GenMedHistory.Size = new Size(101, 53);
+            btn_GenMedHistory.TabIndex = 1;
+            btn_GenMedHistory.Text = "General Med History";
+            btn_GenMedHistory.UseVisualStyleBackColor = true;
+            btn_GenMedHistory.Click += btn_GenMedHistory_Click;
             // 
             // btn_SelectPatient
             // 
@@ -483,7 +483,7 @@
         private Panel panel2;
         private Button btn_PatientDemographics;
         private Button btn_Allergies;
-        private Button btn_Medications;
+        private Button btn_GenMedHistory;
         private Button btn_SelectPatient;
         private Label label3;
         private Label label4;
