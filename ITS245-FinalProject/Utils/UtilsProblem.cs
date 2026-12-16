@@ -43,16 +43,25 @@ namespace ITS245_FinalProject.Utils
             cmd.Parameters.AddWithValue("@CLINICAL_STATUS", problem.ClinicalStatus);
             cmd.Parameters.AddWithValue("@VERIFICATION_STATUS", problem.VerificationStatus);
             cmd.Parameters.AddWithValue("@ONSET_NOTE", problem.OnsetNote);
-            cmd.Parameters.Add("@ONSET_DATE", MySqlDbType.Date).Value = problem.OnsetDate.HasValue
-                ? (object)problem.OnsetDate.Value.Date
-                : DBNull.Value;
-            cmd.Parameters.Add("@RESOLUTION_DATE", MySqlDbType.Date).Value = problem.ResolutionDate.HasValue
-                ? (object)problem.ResolutionDate.Value.Date
-                : DBNull.Value;
             cmd.Parameters.AddWithValue("@RECORDED_PROVIDER_ID", problem.RecordedByProviderID);
-            cmd.Parameters.Add("@RECORDED_DATE_TIME", MySqlDbType.DateTime).Value = problem.RecordedDateTime.HasValue
-                ? (object)problem.RecordedDateTime.Value
-                : DBNull.Value;
+
+            // Use DBNull.Value for nullable DateTime parameters if they are null
+            var onsetDateParam = cmd.Parameters.Add("@ONSET_DATE", MySqlDbType.Date);
+            if (problem.OnsetDate.HasValue)
+                onsetDateParam.Value = problem.OnsetDate.Value.Date;
+            else
+                onsetDateParam.Value = DBNull.Value;
+            var resolutionDateParam = cmd.Parameters.Add("@RESOLUTION_DATE", MySqlDbType.Date);
+            if (problem.ResolutionDate.HasValue)
+                resolutionDateParam.Value = problem.ResolutionDate.Value.Date;
+            else
+                resolutionDateParam.Value = DBNull.Value;
+            var recordedDateTimeParam = cmd.Parameters.Add("@RECORDED_DATE_TIME", MySqlDbType.DateTime);
+            if (problem.RecordedDateTime.HasValue)
+                recordedDateTimeParam.Value = problem.RecordedDateTime.Value;
+            else
+                recordedDateTimeParam.Value = DBNull.Value;
+
             cmd.ExecuteNonQuery();
         }
 
@@ -68,16 +77,25 @@ namespace ITS245_FinalProject.Utils
             cmd.Parameters.AddWithValue("@CLINICAL_STATUS", problem.ClinicalStatus);
             cmd.Parameters.AddWithValue("@VERIFICATION_STATUS", problem.VerificationStatus);
             cmd.Parameters.AddWithValue("@ONSET_NOTE", problem.OnsetNote);
-            cmd.Parameters.Add("@ONSET_DATE", MySqlDbType.Date).Value = problem.OnsetDate.HasValue
-                ? (object)problem.OnsetDate.Value.Date
-                : DBNull.Value;
-            cmd.Parameters.Add("@RESOLUTION_DATE", MySqlDbType.Date).Value = problem.ResolutionDate.HasValue
-                ? (object)problem.ResolutionDate.Value.Date
-                : DBNull.Value;
             cmd.Parameters.AddWithValue("@RECORDED_PROVIDER_ID", problem.RecordedByProviderID);
-            cmd.Parameters.Add("@RECORDED_DATE_TIME", MySqlDbType.DateTime).Value = problem.RecordedDateTime.HasValue
-                ? (object)problem.RecordedDateTime.Value
-                : DBNull.Value;
+
+            // Use DBNull.Value for nullable DateTime parameters if they are null
+            var onsetDateParam = cmd.Parameters.Add("@ONSET_DATE", MySqlDbType.Date);
+            if (problem.OnsetDate.HasValue)
+                onsetDateParam.Value = problem.OnsetDate.Value.Date;
+            else
+                onsetDateParam.Value = DBNull.Value;
+            var resolutionDateParam = cmd.Parameters.Add("@RESOLUTION_DATE", MySqlDbType.Date);
+            if (problem.ResolutionDate.HasValue)
+                resolutionDateParam.Value = problem.ResolutionDate.Value.Date;
+            else
+                resolutionDateParam.Value = DBNull.Value;
+            var recordedDateTimeParam = cmd.Parameters.Add("@RECORDED_DATE_TIME", MySqlDbType.DateTime);
+            if (problem.RecordedDateTime.HasValue)
+                recordedDateTimeParam.Value = problem.RecordedDateTime.Value;
+            else
+                recordedDateTimeParam.Value = DBNull.Value;
+
             cmd.ExecuteNonQuery();
         }
     }

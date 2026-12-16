@@ -190,29 +190,7 @@ namespace ITS245_FinalProject
         private void btn_Delete_Click(object sender, EventArgs e)
         {
             FormMode = 3; // Delete mode
-
-            // Check if a row is selected, if not, show a message and return
-            if (dataGridView1.CurrentRow?.DataBoundItem is not DataRowView selectedRow)
-            {
-                MessageBox.Show("Please select a problem to delete.");
-                return;
-            }
-
-            // Get the ProblemID of the selected row
-            int problemID = Convert.ToInt32(selectedRow["ProblemID"]);
-
-            // Call the utility method to delete the problem using the stored procedure
-            using (var connection = UtilsConnections.MakeConnectionLocal())
-            {
-                UtilsProblem.DeleteProblemSP(connection, problemID);
-            }
-
-            // Refresh the DataGridView after deletion
-            using (var connection = UtilsConnections.MakeConnectionLocal())
-            {
-                dt = UtilsProblem.GetAllProblemsSP(connection);
-                dataGridView1.DataSource = dt;
-            }
+            UnlockControls();
         }
 
         private void btn_Undo_Click(object sender, EventArgs e)
@@ -230,9 +208,25 @@ namespace ITS245_FinalProject
 
         private void btn_Save_Click(object sender, EventArgs e)
         {
-            DateTime? onsetDate = dtp_OnsetDate.Checked ? dtp_OnsetDate.Value.Date : null;
-            DateTime? resolutionDate = dtp_ResolutionDate.Checked ? dtp_ResolutionDate.Value.Date : null;
-            DateTime? recordedDateTime = dtp_RecordDateTime.Checked ? dtp_RecordDateTime.Value : null;
+            // Determine the values for the nullable DateTime
+            // fields based on the Checked property of the DateTimePickers
+            DateTime? onsetDate;
+            if (dtp_OnsetDate.Checked)
+                onsetDate = dtp_OnsetDate.Value.Date;
+            else
+                onsetDate = null;
+
+            DateTime? resolutionDate;
+            if (dtp_ResolutionDate.Checked)
+                resolutionDate = dtp_ResolutionDate.Value.Date;
+            else
+                resolutionDate = null;
+
+            DateTime? recordedDateTime;
+            if (dtp_RecordDateTime.Checked)
+                recordedDateTime = dtp_RecordDateTime.Value;
+            else
+                recordedDateTime = null;
 
             if (FormMode == 1) // Add Mode
             {
@@ -240,6 +234,11 @@ namespace ITS245_FinalProject
                 {
                     using (conn = UtilsConnections.MakeConnectionLocal())
                     {
+                        if (!int.TryParse(tb_ProviderID.Text, out int providerID))
+                        {
+                            providerID = 0;
+                        }
+
                         Problem newProblem = new Problem
                         {
                             PatientID = Global.PID,
@@ -251,9 +250,7 @@ namespace ITS245_FinalProject
                             OnsetNote = tb_OnsetNote.Text,
                             OnsetDate = onsetDate,
                             ResolutionDate = resolutionDate,
-                            // Set RecordedByProviderID and RecordedDateTime based on user input
-                            // Use int.TryParse to safely parse the provider ID, defaulting to 0 if parsing fails
-                            RecordedByProviderID = int.TryParse(tb_ProviderID.Text, out int providerID) ? providerID : 0,
+                            RecordedByProviderID = providerID,
                             RecordedDateTime = recordedDateTime
                         };
                         UtilsProblem.InsertProblemSP(conn, newProblem);
@@ -279,6 +276,11 @@ namespace ITS245_FinalProject
                 {
                     using (conn = UtilsConnections.MakeConnectionLocal())
                     {
+                        if (!int.TryParse(tb_ProviderID.Text, out int providerID))
+                        {
+                            providerID = 0;
+                        }
+
                         Problem updatedProblem = new Problem
                         {
                             PatientID = Global.PID,
@@ -293,7 +295,7 @@ namespace ITS245_FinalProject
                             OnsetNote = tb_OnsetNote.Text,
                             OnsetDate = onsetDate,
                             ResolutionDate = resolutionDate,
-                            RecordedByProviderID = int.TryParse(tb_ProviderID.Text, out int providerID) ? providerID : 0,
+                            RecordedByProviderID = providerID,
                             RecordedDateTime = recordedDateTime
                         };
                         UtilsProblem.UpdateProblemSP(conn, updatedProblem);
@@ -307,6 +309,45 @@ namespace ITS245_FinalProject
                     }
                     LockControls();
                     FormMode = 0;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+            }
+            else if (FormMode == 3) // Delete Mode
+            {
+                try
+                {
+                    // Check if a row is selected, if not, show a message and return
+                    if (dataGridView1.CurrentRow?.DataBoundItem is not DataRowView selectedRow)
+                    {
+                        MessageBox.Show("Please select a problem to delete.");
+                        return;
+                    }
+
+                    // Get the ProblemID of the selected row
+                    int problemID = Convert.ToInt32(selectedRow["ProblemID"]);
+
+                    // Deletion confirmation
+                    DialogResult result = MessageBox.Show(
+                        "Are you sure you want to delete this problem?", // message
+                        "Confirm Delete", // title
+                        MessageBoxButtons.YesNo, // buttons
+                        MessageBoxIcon.Warning // icon
+                        );
+                    
+                    if (result == DialogResult.Yes)
+                    {
+                        // Call the utility method to delete the problem using the stored procedure
+                        using (var connection = UtilsConnections.MakeConnectionLocal())
+                        {
+                            UtilsProblem.DeleteProblemSP(connection, problemID);
+                            MessageBox.Show("Problem deleted!");
+                            dt = UtilsProblem.GetAllProblemsSP(connection);
+                            dataGridView1.DataSource = dt;
+                        }
+                    }
                 }
                 catch (Exception ex)
                 {
