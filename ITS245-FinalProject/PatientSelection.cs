@@ -75,7 +75,7 @@ namespace ITS245_FinalProject
         {
             try
             {
-                Form form = new ProblemsList();
+                Form form = new a();
                 form.Show();
                 this.Hide();
             }
