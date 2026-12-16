@@ -210,6 +210,14 @@ namespace ITS245_FinalProject
         private void btn_Add_Click(object sender, EventArgs e)
         {
             FormMode = 1; // Add mode
+
+            // In reality, there need only be one history record per patient
+            if (dt.Rows.Count > 0)
+            {
+                MessageBox.Show("This patient already has a history record. Use Modify instead.");
+                return;
+            }
+
             ClearFields();
             UnlockControls();
         }
@@ -243,7 +251,7 @@ namespace ITS245_FinalProject
             // Refresh the DataGridView
             using (var connection = UtilsConnections.MakeConnectionLocal())
             {
-                dt = UtilsProblem.GetAllProblemsSP(connection);
+                dt = UtilsHistory.GetAllHistorySP(connection);
                 dataGridView1.DataSource = dt;
             }
         }
