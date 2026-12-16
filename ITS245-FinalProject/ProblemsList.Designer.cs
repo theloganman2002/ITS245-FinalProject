@@ -109,6 +109,7 @@
             // btn_Save
             // 
             btn_Save.BackColor = Color.White;
+            btn_Save.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
             btn_Save.Location = new Point(674, 15);
             btn_Save.Margin = new Padding(2, 1, 2, 1);
             btn_Save.Name = "btn_Save";
@@ -184,7 +185,7 @@
             // 
             // btn_PatientDemographics
             // 
-            btn_PatientDemographics.Location = new Point(11, 129);
+            btn_PatientDemographics.Location = new Point(11, 142);
             btn_PatientDemographics.Margin = new Padding(2, 1, 2, 1);
             btn_PatientDemographics.Name = "btn_PatientDemographics";
             btn_PatientDemographics.Size = new Size(101, 49);
@@ -195,10 +196,10 @@
             // 
             // btn_Allergies
             // 
-            btn_Allergies.Location = new Point(11, 85);
+            btn_Allergies.Location = new Point(11, 101);
             btn_Allergies.Margin = new Padding(2, 1, 2, 1);
             btn_Allergies.Name = "btn_Allergies";
-            btn_Allergies.Size = new Size(101, 29);
+            btn_Allergies.Size = new Size(101, 39);
             btn_Allergies.TabIndex = 2;
             btn_Allergies.Text = "Allergies";
             btn_Allergies.UseVisualStyleBackColor = true;
@@ -206,21 +207,21 @@
             // 
             // btn_Medications
             // 
-            btn_Medications.Location = new Point(11, 49);
+            btn_Medications.Location = new Point(11, 46);
             btn_Medications.Margin = new Padding(2, 1, 2, 1);
             btn_Medications.Name = "btn_Medications";
-            btn_Medications.Size = new Size(101, 22);
+            btn_Medications.Size = new Size(101, 53);
             btn_Medications.TabIndex = 1;
-            btn_Medications.Text = "Medications";
+            btn_Medications.Text = "General Med History";
             btn_Medications.UseVisualStyleBackColor = true;
             btn_Medications.Click += btn_Medications_Click;
             // 
             // btn_SelectPatient
             // 
-            btn_SelectPatient.Location = new Point(11, 13);
+            btn_SelectPatient.Location = new Point(11, 6);
             btn_SelectPatient.Margin = new Padding(2, 1, 2, 1);
             btn_SelectPatient.Name = "btn_SelectPatient";
-            btn_SelectPatient.Size = new Size(101, 22);
+            btn_SelectPatient.Size = new Size(101, 38);
             btn_SelectPatient.TabIndex = 0;
             btn_SelectPatient.Text = "Select Patient";
             btn_SelectPatient.UseVisualStyleBackColor = true;
