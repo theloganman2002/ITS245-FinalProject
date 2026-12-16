@@ -265,6 +265,8 @@ namespace ITS245_FinalProject
                             dataGridView1.DataSource = dt;
                         }
                     }
+                    LockControls();
+                    FormMode = 0;
                 }
                 catch (Exception ex)
                 {
@@ -303,14 +305,18 @@ namespace ITS245_FinalProject
                             dataGridView1.DataSource = dt;
                         }
                     }
+                    LockControls();
+                    FormMode = 0;
                 }
                 catch (Exception ex)
                 {
                     MessageBox.Show(ex.Message);
                 }
             }
-            LockControls();
-            FormMode = 0;
+            else
+            {
+                MessageBox.Show("Please select a valid operation (Add or Modify) before saving.");
+            }
         }
     }
 }

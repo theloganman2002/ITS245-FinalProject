@@ -64,10 +64,12 @@
             dtp_RecordDateTime = new DateTimePicker();
             panel3 = new Panel();
             label13 = new Label();
+            panel4 = new Panel();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             panel2.SuspendLayout();
             panel3.SuspendLayout();
+            panel4.SuspendLayout();
             SuspendLayout();
             // 
             // panel1
@@ -151,7 +153,7 @@
             // 
             label1.AutoSize = true;
             label1.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            label1.Location = new Point(83, 9);
+            label1.Location = new Point(74, 6);
             label1.Name = "label1";
             label1.Size = new Size(51, 20);
             label1.TabIndex = 11;
@@ -161,7 +163,7 @@
             // 
             label2.AutoSize = true;
             label2.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            label2.Location = new Point(10, 9);
+            label2.Location = new Point(1, 6);
             label2.Name = "label2";
             label2.Size = new Size(67, 20);
             label2.TabIndex = 12;
@@ -432,17 +434,26 @@
             label13.TabIndex = 35;
             label13.Text = "* : Required fields";
             // 
+            // panel4
+            // 
+            panel4.BackColor = SystemColors.Info;
+            panel4.Controls.Add(label2);
+            panel4.Controls.Add(label1);
+            panel4.Location = new Point(10, 3);
+            panel4.Name = "panel4";
+            panel4.Size = new Size(779, 30);
+            panel4.TabIndex = 36;
+            // 
             // ProblemsList
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.GradientInactiveCaption;
             ClientSize = new Size(800, 450);
+            Controls.Add(panel4);
             Controls.Add(label13);
             Controls.Add(panel3);
             Controls.Add(panel2);
-            Controls.Add(label2);
-            Controls.Add(label1);
             Controls.Add(dataGridView1);
             Controls.Add(panel1);
             Name = "ProblemsList";
@@ -453,6 +464,8 @@
             panel2.ResumeLayout(false);
             panel3.ResumeLayout(false);
             panel3.PerformLayout();
+            panel4.ResumeLayout(false);
+            panel4.PerformLayout();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -495,5 +508,6 @@
         private Label label13;
         private Button btn_Undo;
         private Button btn_Delete;
+        private Panel panel4;
     }
 }
