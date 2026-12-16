@@ -73,15 +73,23 @@ namespace ITS245_FinalProject
 
         private void btn_Problems_Click(object sender, EventArgs e)
         {
-            try
+            if (Global.PID == 0)
             {
-                Form form = new a();
-                form.Show();
-                this.Hide();
+                MessageBox.Show("Please select a patient first.");
+                return;
             }
-            catch (Exception ex)
+            else
             {
-                MessageBox.Show(ex.Message);
+                try
+                {
+                    Form form = new ProblemsList();
+                    form.Show();
+                    this.Hide();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
             }
         }
 

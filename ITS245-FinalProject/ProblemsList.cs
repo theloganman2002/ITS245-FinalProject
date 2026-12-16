@@ -10,18 +10,18 @@ using System.Windows.Forms;
 
 namespace ITS245_FinalProject
 {
-    public partial class a : Form
+    public partial class ProblemsList : Form
     {
         MySqlConnection conn;
         DataTable dt;
-        int FormMode = 0; // 0=View, 1=Add, 2=Modify
+        int FormMode = 0; // 0=View, 1=Add, 2=Modify, 3=Delete
 
-        public a()
+        public ProblemsList()
         {
             InitializeComponent();
         }
 
-        public a(Form f)
+        public ProblemsList(Form f)
         {
             InitializeComponent();
             f.Close();
@@ -33,7 +33,7 @@ namespace ITS245_FinalProject
             {
                 using (conn = UtilsConnections.MakeConnectionLocal())
                 {
-                    dt = UtilsPatient.GetAllProblemsSP(conn);
+                    dt = UtilsProblem.GetAllProblemsSP(conn);
                     dataGridView1.DataSource = dt;
                     dataGridView1.Columns["PatientID"].Visible = false;
                 }
@@ -132,26 +132,77 @@ namespace ITS245_FinalProject
             tb_RecordDateTime.ReadOnly = false;
         }
 
+        private void ClearFields()
+        {
+            tb_ProbDescription.Text = "";
+            tb_ProbCode.Text = "";
+            tb_ProbSeverity.Text = "";
+            tb_ClinicalStatus.Text = "";
+            tb_VerificationStatus.Text = "";
+            tb_OnsetNote.Text = "";
+            tb_OnsetDate.Text = "";
+            tb_ResolutionDate.Text = "";
+            tb_ProviderID.Text = "";
+            tb_RecordDateTime.Text = "";
+        }
+
         private void dataGridView1_RowHeaderMouseClick(object sender, DataGridViewCellMouseEventArgs e)
         {
-            tb_ProbDescription.Text = dataGridView1.Rows[e.RowIndex].Cells["ProblemDescription"].Value.ToString();
-            tb_ProbCode.Text = dataGridView1.Rows[e.RowIndex].Cells["ProblemCode"].Value.ToString();
-            tb_ProbSeverity.Text = dataGridView1.Rows[e.RowIndex].Cells["ProblemSeverity"].Value.ToString();
-            tb_ClinicalStatus.Text = dataGridView1.Rows[e.RowIndex].Cells["ClinicalStatus"].Value.ToString();
-            tb_VerificationStatus.Text = dataGridView1.Rows[e.RowIndex].Cells["VerificationStatus"].Value.ToString();
-            tb_OnsetNote.Text = dataGridView1.Rows[e.RowIndex].Cells["OnsetNote"].Value.ToString();
-            tb_OnsetDate.Text = dataGridView1.Rows[e.RowIndex].Cells["OnsetDate"].Value.ToString();
-            tb_ResolutionDate.Text = dataGridView1.Rows[e.RowIndex].Cells["ResolutionDate"].Value.ToString();
-            tb_ProviderID.Text = dataGridView1.Rows[e.RowIndex].Cells["RecordedByProviderID"].Value.ToString();
-            tb_RecordDateTime.Text = dataGridView1.Rows[e.RowIndex].Cells["RecordedDateTime"].Value.ToString();
-
             FormMode = 0; // View mode
+
+            int rowIndex = e.RowIndex;
+            DataRow row = dt.Rows[rowIndex];
+            tb_ProbDescription.Text = row["ProblemDescription"].ToString();
+            tb_ProbCode.Text = row["ProblemCode"].ToString();
+            tb_ProbSeverity.Text = row["ProblemSeverity"].ToString();
+            tb_ClinicalStatus.Text = row["ClinicalStatus"].ToString();
+            tb_VerificationStatus.Text = row["VerificationStatus"].ToString();
+            tb_OnsetNote.Text = row["OnsetNote"].ToString();
+            tb_OnsetDate.Text = row["OnsetDate"].ToString();
+            tb_ResolutionDate.Text = row["ResolutionDate"].ToString();
+            tb_ProviderID.Text = row["RecordedByProviderID"].ToString();
+            tb_RecordDateTime.Text = row["RecordedDateTime"].ToString();
+        }
+
+        private void btn_Add_Click(object sender, EventArgs e)
+        {
+            FormMode = 1; // Add mode
+            UnlockControls();
+            ClearFields();
         }
 
         private void btn_Modify_Click(object sender, EventArgs e)
         {
             FormMode = 2; // Modify mode
             UnlockControls();
+        }
+
+        private void btn_Delete_Click(object sender, EventArgs e)
+        {
+            FormMode = 3; // Delete mode
+
+            // Check if a row is selected, if not, show a message and return
+            if (dataGridView1.CurrentRow?.DataBoundItem is not DataRowView selectedRow)
+            {
+                MessageBox.Show("Please select a problem to delete.");
+                return;
+            }
+
+            // Get the ProblemID of the selected row
+            int problemID = Convert.ToInt32(selectedRow["ProblemID"]);
+
+            // Call the utility method to delete the problem using the stored procedure
+            using (var connection = UtilsConnections.MakeConnectionLocal())
+            {
+                UtilsProblem.DeleteProblemSP(connection, problemID);
+            }
+
+            // Refresh the DataGridView after deletion
+            using (var connection = UtilsConnections.MakeConnectionLocal())
+            {
+                dt = UtilsProblem.GetAllProblemsSP(connection);
+                dataGridView1.DataSource = dt;
+            }
         }
     }
 }

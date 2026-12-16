@@ -1,6 +1,6 @@
 ﻿namespace ITS245_FinalProject
 {
-    partial class a
+    partial class ProblemsList
     {
         /// <summary>
         /// Required designer variable.
@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             panel1 = new Panel();
-            btn_Delete = new Button();
+            btn_Undo = new Button();
             btn_Save = new Button();
             btn_Modify = new Button();
             btn_Add = new Button();
@@ -63,7 +63,7 @@
             tb_RecordDateTime = new TextBox();
             panel3 = new Panel();
             label13 = new Label();
-            btn_Undo = new Button();
+            btn_Delete = new Button();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             panel2.SuspendLayout();
@@ -84,14 +84,14 @@
             panel1.Size = new Size(778, 54);
             panel1.TabIndex = 9;
             // 
-            // btn_Delete
+            // btn_Undo
             // 
-            btn_Delete.Location = new Point(248, 15);
-            btn_Delete.Name = "btn_Delete";
-            btn_Delete.Size = new Size(75, 23);
-            btn_Delete.TabIndex = 3;
-            btn_Delete.Text = "Delete";
-            btn_Delete.UseVisualStyleBackColor = true;
+            btn_Undo.Location = new Point(355, 15);
+            btn_Undo.Name = "btn_Undo";
+            btn_Undo.Size = new Size(75, 23);
+            btn_Undo.TabIndex = 4;
+            btn_Undo.Text = "Undo";
+            btn_Undo.UseVisualStyleBackColor = true;
             // 
             // btn_Save
             // 
@@ -124,6 +124,7 @@
             btn_Add.TabIndex = 0;
             btn_Add.Text = "Add";
             btn_Add.UseVisualStyleBackColor = true;
+            btn_Add.Click += btn_Add_Click;
             // 
             // dataGridView1
             // 
@@ -410,14 +411,15 @@
             label13.TabIndex = 35;
             label13.Text = "* : Required fields";
             // 
-            // btn_Undo
+            // btn_Delete
             // 
-            btn_Undo.Location = new Point(355, 15);
-            btn_Undo.Name = "btn_Undo";
-            btn_Undo.Size = new Size(75, 23);
-            btn_Undo.TabIndex = 4;
-            btn_Undo.Text = "Undo";
-            btn_Undo.UseVisualStyleBackColor = true;
+            btn_Delete.Location = new Point(248, 15);
+            btn_Delete.Name = "btn_Delete";
+            btn_Delete.Size = new Size(75, 23);
+            btn_Delete.TabIndex = 3;
+            btn_Delete.Text = "Delete";
+            btn_Delete.UseVisualStyleBackColor = true;
+            btn_Delete.Click += btn_Delete_Click;
             // 
             // a
             // 
@@ -478,9 +480,9 @@
         private TextBox tb_ProviderID;
         private Label label12;
         private TextBox tb_RecordDateTime;
-        private Button btn_Delete;
         private Panel panel3;
         private Label label13;
         private Button btn_Undo;
+        private Button btn_Delete;
     }
 }
