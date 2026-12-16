@@ -59,15 +59,23 @@ namespace ITS245_FinalProject
 
         private void btn_Demographics_Click(object sender, EventArgs e)
         {
-            try
+            if (Global.PID == 0)
             {
-                Form form = new PatientDemographics();
-                form.Show();
-                this.Hide();
+                MessageBox.Show("Please select a patient first.");
+                return;
             }
-            catch (Exception ex)
+            else
             {
-                MessageBox.Show(ex.Message);
+                try
+                {
+                    Form form = new PatientDemographics();
+                    form.Show();
+                    this.Hide();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
             }
         }
 
@@ -95,29 +103,45 @@ namespace ITS245_FinalProject
 
         private void btn_GenMedH_Click(object sender, EventArgs e)
         {
-            try
+            if (Global.PID == 0)
             {
-                Form form = new GeneralMedicalHistory();
-                form.Show();
-                this.Hide();
+                MessageBox.Show("Please select a patient first.");
+                return;
             }
-            catch (Exception ex)
+            else
             {
-                MessageBox.Show(ex.Message);
+                try
+                {
+                    Form form = new GeneralMedicalHistory();
+                    form.Show();
+                    this.Hide();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
             }
         }
 
         private void btn_Allergies_Click(object sender, EventArgs e)
         {
-            try
+            if (Global.PID == 0)
             {
-                Form form = new Allergies();
-                form.Show();
-                this.Hide();
+                MessageBox.Show("Please select a patient first.");
+                return;
             }
-            catch (Exception ex)
+            else
             {
-                MessageBox.Show(ex.Message);
+                try
+                {
+                    Form form = new Allergies();
+                    form.Show();
+                    this.Hide();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
             }
         }
     }
