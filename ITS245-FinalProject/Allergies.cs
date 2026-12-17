@@ -232,6 +232,7 @@ namespace ITS245_FinalProject
                     {
                         allergyid = 0;
                         MessageBox.Show("Allergy ID error! Select an allergy again.");
+                        return;
                     }
                     Allergy allergy = new Allergy()
                     {

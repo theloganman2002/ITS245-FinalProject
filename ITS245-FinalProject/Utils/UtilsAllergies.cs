@@ -41,7 +41,7 @@ namespace ITS245_FinalProject.Utils
             using (var cmd = new MySqlCommand("ModifyAllergySP", conn))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@ALLERGY_ID", allergy.PatientID);
+                cmd.Parameters.AddWithValue("@ALLERGY_ID", allergy.AllergyID);
                 cmd.Parameters.AddWithValue("@ALLERGY_NAME", allergy.AllergyName);
                 cmd.Parameters.AddWithValue("@ALLERGY_SYMPTOMS", allergy.Symptoms);
 
