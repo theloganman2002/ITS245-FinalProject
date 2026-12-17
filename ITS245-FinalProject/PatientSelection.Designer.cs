@@ -39,6 +39,7 @@
             panel2 = new Panel();
             tb_Search = new TextBox();
             label2 = new Label();
+            btn_Procedures = new Button();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
@@ -61,14 +62,15 @@
             // panel1
             // 
             panel1.BackColor = SystemColors.InactiveCaption;
+            panel1.Controls.Add(btn_Procedures);
             panel1.Controls.Add(btn_Allergies);
             panel1.Controls.Add(btn_GenMedH);
             panel1.Controls.Add(btn_Problems);
             panel1.Controls.Add(btn_Demographics);
-            panel1.Location = new Point(421, 272);
+            panel1.Location = new Point(421, 232);
             panel1.Margin = new Padding(2);
             panel1.Name = "panel1";
-            panel1.Size = new Size(230, 149);
+            panel1.Size = new Size(230, 189);
             panel1.TabIndex = 1;
             // 
             // btn_Allergies
@@ -167,6 +169,18 @@
             label2.TabIndex = 8;
             label2.Text = "Search Patient:";
             // 
+            // btn_Procedures
+            // 
+            btn_Procedures.Font = new Font("Segoe UI", 10F);
+            btn_Procedures.Location = new Point(0, 151);
+            btn_Procedures.Margin = new Padding(2);
+            btn_Procedures.Name = "btn_Procedures";
+            btn_Procedures.Size = new Size(226, 34);
+            btn_Procedures.TabIndex = 4;
+            btn_Procedures.Text = "Procedures";
+            btn_Procedures.UseVisualStyleBackColor = true;
+            btn_Procedures.Click += btn_Procedures_Click;
+            // 
             // PatientSelection
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -203,5 +217,6 @@
         private Panel panel2;
         private TextBox tb_Search;
         private Label label2;
+        private Button btn_Procedures;
     }
 }

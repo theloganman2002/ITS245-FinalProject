@@ -144,6 +144,28 @@ namespace ITS245_FinalProject
             }
         }
 
+        private void btn_Procedures_Click(object sender, EventArgs e)
+        {
+            if (Global.PID == 0)
+            {
+                MessageBox.Show("Please select a patient first.");
+                return;
+            }
+            else
+            {
+                try
+                {
+                    Form form = new Procedures();
+                    form.Show();
+                    this.Hide();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message);
+                }
+            }
+        }
+
         // Search functionality
         private void tb_Search_TextChanged(object sender, EventArgs e)
         {
