@@ -16,7 +16,7 @@ namespace ITS245_FinalProject
             {
             "patientdemographics",
             "generalmedicalhistory",
-            //"patientimmunizations",
+            "patientimmunizations",
             "patientmedications"
         };
 
