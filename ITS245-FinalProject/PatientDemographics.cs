@@ -283,39 +283,42 @@ namespace ITS245_FinalProject
             {
                 try
                 {
-                    Patient newPatient = new Patient()
-                    {
-                        Citizenship = tb_Citizen.Text,
-                        HomeCity = tb_City.Text,
-                        Country = tb_Country.Text,
-                        EmailAddress = tb_Email.Text,
-                        EmergencyPhoneNumber = tb_Emergency.Text,
-                        EmploymentStatus = tb_Employment.Text,
-                        EthnicAssociation = tb_Ethnicity.Text,
-                        PtFirstName = tb_FName.Text,
-                        Gender = tb_Gender.Text,
-                        HospitalMR = tb_HospitalMR.Text,
-                        PtLastName = tb_LName.Text,
-                        MaritalStatus = tb_Married.Text,
-                        PtMiddleInitial = tb_MI.Text,
-                        PtHomePhone = tb_Phone.Text,
-                        CurrentPrimaryHCPId = tb_Primary.Text,
-                        Referral = tb_Referral.Text,
-                        Religion = tb_Religion.Text,
-                        SSN = tb_SSN.Text,
-                        HomeState = tb_State.Text,
-                        HomeAddress = tb_StreetAddy.Text,
-                        HomeZip = tb_Zip.Text,
-                        DOB = DOB
-                    };
-                    UtilsPatient.InsertPatientSP(conn, newPatient);
-
                     using (conn = UtilsConnections.MakeConnectionLocal())
                     {
-                        dt = UtilsPatient.GetPatientDemographicsSP(conn);
-                        dataGridView1.DataSource = dt;
+                        Patient newPatient = new Patient()
+                        {
+                            Citizenship = tb_Citizen.Text,
+                            HomeCity = tb_City.Text,
+                            Country = tb_Country.Text,
+                            EmailAddress = tb_Email.Text,
+                            EmergencyPhoneNumber = tb_Emergency.Text,
+                            EmploymentStatus = tb_Employment.Text,
+                            EthnicAssociation = tb_Ethnicity.Text,
+                            PtFirstName = tb_FName.Text,
+                            Gender = tb_Gender.Text,
+                            HospitalMR = tb_HospitalMR.Text,
+                            PtLastName = tb_LName.Text,
+                            MaritalStatus = tb_Married.Text,
+                            PtMiddleInitial = tb_MI.Text,
+                            PtHomePhone = tb_Phone.Text,
+                            CurrentPrimaryHCPId = tb_Primary.Text,
+                            Referral = tb_Referral.Text,
+                            Religion = tb_Religion.Text,
+                            SSN = tb_SSN.Text,
+                            HomeState = tb_State.Text,
+                            HomeAddress = tb_StreetAddy.Text,
+                            HomeZip = tb_Zip.Text,
+                            DOB = DOB
+                        };
+                        UtilsPatient.InsertPatientSP(conn, newPatient);
+
+                        using (conn = UtilsConnections.MakeConnectionLocal())
+                        {
+                            dt = UtilsPatient.GetPatientDemographicsSP(conn);
+                            dataGridView1.DataSource = dt;
+                        }
                     }
-                    LockControls();
+                        LockControls();
                     FormMode = 0;
                 }
                 catch (Exception ex)
