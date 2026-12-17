@@ -27,7 +27,7 @@ namespace ITS245_FinalProject.Utils
             using (var cmd = new MySqlCommand("AddHistorySP", conn))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@PATIENTID", history.PatientID);
+                cmd.Parameters.AddWithValue("@pid", history.PatientID);
                 cmd.Parameters.AddWithValue("@MARITALSTATUS", history.MaritalStatus);
                 cmd.Parameters.AddWithValue("@EDUCATION", history.Education);
                 cmd.Parameters.AddWithValue("@BEHAVIORALHISTORY", history.BehavioralHistory);
@@ -61,7 +61,7 @@ namespace ITS245_FinalProject.Utils
             using (var cmd = new MySqlCommand("ModifyHistorySP", conn))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@PATIENTID", history.PatientID);
+                cmd.Parameters.AddWithValue("@pid", history.PatientID);
                 cmd.Parameters.AddWithValue("@MARITALSTATUS", history.MaritalStatus);
                 cmd.Parameters.AddWithValue("@EDUCATION", history.Education);
                 cmd.Parameters.AddWithValue("@BEHAVIORALHISTORY", history.BehavioralHistory);
@@ -95,7 +95,7 @@ namespace ITS245_FinalProject.Utils
             using (var cmd = new MySqlCommand("DeleteHistorySP", conn))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
-                cmd.Parameters.AddWithValue("@PATIENTID", history.PatientID);
+                cmd.Parameters.AddWithValue("@pid", history.PatientID);
 
                 if (conn.State != ConnectionState.Open) conn.Open();
                 cmd.ExecuteNonQuery();
