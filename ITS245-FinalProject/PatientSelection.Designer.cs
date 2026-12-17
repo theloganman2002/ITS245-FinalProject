@@ -37,6 +37,8 @@
             lbl_Patient = new Label();
             label1 = new Label();
             panel2 = new Panel();
+            tb_Search = new TextBox();
+            label2 = new Label();
             ((System.ComponentModel.ISupportInitialize)dataGridView1).BeginInit();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
@@ -148,12 +150,31 @@
             panel2.Size = new Size(408, 33);
             panel2.TabIndex = 6;
             // 
+            // tb_Search
+            // 
+            tb_Search.Location = new Point(514, 50);
+            tb_Search.Name = "tb_Search";
+            tb_Search.Size = new Size(133, 23);
+            tb_Search.TabIndex = 7;
+            tb_Search.TextChanged += tb_Search_TextChanged;
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Location = new Point(423, 53);
+            label2.Name = "label2";
+            label2.Size = new Size(85, 15);
+            label2.TabIndex = 8;
+            label2.Text = "Search Patient:";
+            // 
             // PatientSelection
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.GradientInactiveCaption;
             ClientSize = new Size(658, 432);
+            Controls.Add(label2);
+            Controls.Add(tb_Search);
             Controls.Add(panel2);
             Controls.Add(panel1);
             Controls.Add(dataGridView1);
@@ -166,6 +187,7 @@
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
             ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
@@ -179,5 +201,7 @@
         private Label lbl_Patient;
         private Label label1;
         private Panel panel2;
+        private TextBox tb_Search;
+        private Label label2;
     }
 }

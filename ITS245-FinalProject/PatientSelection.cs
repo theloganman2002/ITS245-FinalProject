@@ -144,5 +144,40 @@ namespace ITS245_FinalProject
                 }
             }
         }
+
+        // Search functionality
+        private void tb_Search_TextChanged(object sender, EventArgs e)
+        {
+            if (dt == null)
+            {
+                MessageBox.Show("The data table is empty, nothing to query.");
+                return;
+            }
+
+            try
+            {
+                // Trim spaces and store textbox text in string
+                string search = tb_Search.Text.Trim();
+
+                // If textbox is empty, show all patients
+                if (search == "")
+                {
+                    dt.DefaultView.RowFilter = "";
+                }
+                // Otherwise filter by first name, last name, full name, or patient ID
+                else
+                {
+                    dt.DefaultView.RowFilter =
+                        $"PtFirstName LIKE '%{search}%' " +
+                        $"OR PtLastName LIKE '%{search}%' " +
+                        $"OR (PtFirstName + ' ' + PtLastName) LIKE '%{search}%' " +
+                        $"OR CONVERT(PatientID, 'System.String') LIKE '%{search}%'";
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
     }
 }

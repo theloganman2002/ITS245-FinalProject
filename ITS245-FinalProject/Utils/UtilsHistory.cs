@@ -92,7 +92,7 @@ namespace ITS245_FinalProject.Utils
 
         public static void DeleteHistorySP(MySqlConnection conn, History history)
         {
-            using (var cmd = new MySqlCommand("ModifyHistorySP", conn))
+            using (var cmd = new MySqlCommand("DeleteHistorySP", conn))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@PATIENTID", history.PatientID);
