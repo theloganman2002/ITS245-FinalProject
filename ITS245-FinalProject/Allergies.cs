@@ -31,6 +31,11 @@ namespace ITS245_FinalProject
 
         private void Allergies_Load(object sender, EventArgs e)
         {
+            ActivityTracker.LogActivity(
+            Global.UserID,
+            "Allergies",
+            "Visited Allergies Form"
+);
             try
             {
                 using (conn = UtilsConnections.MakeConnectionLocal())

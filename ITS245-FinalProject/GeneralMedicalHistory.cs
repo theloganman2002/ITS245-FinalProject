@@ -30,6 +30,11 @@ namespace ITS245_FinalProject
 
         private void GeneralMedicalHistory_Load(object sender, EventArgs e)
         {
+            ActivityTracker.LogActivity(
+            Global.UserID,
+            "GeneralMedicalHistory",
+            "Visited General Medical History Form"
+            );
             try
             {
                 using (conn = UtilsConnections.MakeConnectionLocal())

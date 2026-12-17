@@ -14,5 +14,14 @@ namespace ITS245_FinalProject
         {
             InitializeComponent();
         }
+
+        private void PatientDemographics_Load(object sender, EventArgs e)
+        {
+            ActivityTracker.LogActivity(
+                Global.UserID,
+                "PatientDemographics",
+                "Visited Patient Demographics Form"
+            );
+        }
     }
 }

@@ -30,6 +30,11 @@ namespace ITS245_FinalProject
         private void btn_Login_Click(object sender, EventArgs e)
         {
             conn = UtilsConnections.MakeConnectionLocal();
+            ActivityTracker.LogActivity(
+            Global.UserID,
+            "Login",
+            "User successfully logged in"
+             );
 
             try
             {
