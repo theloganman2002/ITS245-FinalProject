@@ -62,6 +62,10 @@ namespace ITS245_FinalProject
             Global.LastName = dataGridView1.Rows[rowIndex].Cells["PtLastName"].Value.ToString();
             lbl_Patient.Text = Global.PID.ToString() + ", " +
                 Global.FirstName + " " + Global.LastName;
+            using (conn = UtilsConnections.MakeConnectionLocal())
+            {
+                PatientReport.GenerateReport(conn);
+            }
         }
 
         private void btn_Demographics_Click(object sender, EventArgs e)
