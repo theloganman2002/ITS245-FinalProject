@@ -1,4 +1,8 @@
-﻿using System;
+﻿using ITS245_FinalProject.Models;
+using ITS245_FinalProject.Utils;
+using MySql.Data.MySqlClient;
+using Mysqlx.Session;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -10,23 +14,52 @@ namespace ITS245_FinalProject
 {
     public partial class Login : Form
     {
+        MySqlConnection conn;
+
         public Login()
         {
             InitializeComponent();
         }
 
+        public Login(Form f)
+        {
+            InitializeComponent();
+            f.Close();
+        }
+
         private void btn_Login_Click(object sender, EventArgs e)
         {
+            conn = UtilsConnections.MakeConnectionLocal();
+
             try
             {
-                if (string.IsNullOrWhiteSpace(tb_User.Text) || string.IsNullOrWhiteSpace(tb_Password.Text))
+                string username = tb_User.Text;
+                string password = tb_Password.Text;
+
+                Models.Login newLogin = new Models.Login()
+                {
+                    UserName = username,
+                    Password = password
+                };
+
+                if (string.IsNullOrWhiteSpace(username) && string.IsNullOrWhiteSpace(password))
                 {
                     MessageBox.Show("Please enter both username and password.");
                     return;
                 }
-                else if (tb_User.Text == "admin" && tb_Password.Text == "password")
+                else if (string.IsNullOrWhiteSpace(username))
                 {
-                    //MessageBox.Show("Login successful!");
+                    MessageBox.Show("Please enter username.");
+                    return;
+                }
+                else if (string.IsNullOrWhiteSpace(password))
+                {
+                    MessageBox.Show("Please enter password.");
+                    return;
+                }
+                else if (UtilsLogin.AuthenticateLogin(conn, newLogin))
+                {
+                    MessageBox.Show("Login successful!");
                     Form form = new PatientSelection();
                     form.Show();
                     this.Hide();

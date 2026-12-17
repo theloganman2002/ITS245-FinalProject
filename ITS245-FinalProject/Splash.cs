@@ -17,8 +17,9 @@ namespace ITS245_FinalProject
 
         private void btn_GoToLogin_Click(object sender, EventArgs e)
         {
-            // Change back to Login form
-            Form form = new PatientSelection();
+            // Bypass to PatientSelection form for testing:
+            // Form form = new PatientSelection();
+            Form form = new Login();
             form.Show();
             this.Hide();
         }

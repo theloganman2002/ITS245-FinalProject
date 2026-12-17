@@ -38,7 +38,7 @@
             // tb_User
             // 
             tb_User.Location = new Point(223, 98);
-            tb_User.Margin = new Padding(2, 2, 2, 2);
+            tb_User.Margin = new Padding(2);
             tb_User.Name = "tb_User";
             tb_User.Size = new Size(138, 23);
             tb_User.TabIndex = 0;
@@ -46,7 +46,7 @@
             // tb_Password
             // 
             tb_Password.Location = new Point(223, 129);
-            tb_Password.Margin = new Padding(2, 2, 2, 2);
+            tb_Password.Margin = new Padding(2);
             tb_Password.Name = "tb_Password";
             tb_Password.Size = new Size(138, 23);
             tb_Password.TabIndex = 1;
@@ -76,10 +76,10 @@
             // btn_Login
             // 
             btn_Login.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            btn_Login.Location = new Point(223, 151);
-            btn_Login.Margin = new Padding(2, 2, 2, 2);
+            btn_Login.Location = new Point(223, 156);
+            btn_Login.Margin = new Padding(2);
             btn_Login.Name = "btn_Login";
-            btn_Login.Size = new Size(136, 27);
+            btn_Login.Size = new Size(138, 27);
             btn_Login.TabIndex = 4;
             btn_Login.Text = "Login";
             btn_Login.UseVisualStyleBackColor = true;
@@ -96,7 +96,7 @@
             Controls.Add(label1);
             Controls.Add(tb_Password);
             Controls.Add(tb_User);
-            Margin = new Padding(2, 2, 2, 2);
+            Margin = new Padding(2);
             Name = "Login";
             Text = "Login";
             ResumeLayout(false);
