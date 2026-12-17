@@ -1,4 +1,7 @@
-﻿using MySql.Data.MySqlClient;
+﻿using ITS245_FinalProject.Models;
+using ITS245_FinalProject.Utils;
+using MySql.Data.MySqlClient;
+using Org.BouncyCastle.Asn1.Cmp;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -6,8 +9,6 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using ITS245_FinalProject.Models;
-using ITS245_FinalProject.Utils;
 
 namespace ITS245_FinalProject
 {
@@ -108,6 +109,8 @@ namespace ITS245_FinalProject
             textBox1.Text = "";
             tb_description.Text = "";
             tb_notes.Text = "";
+
+            cb_status.SelectedIndex = -1;
         }
 
         private void PopulateFields(DataRow row)

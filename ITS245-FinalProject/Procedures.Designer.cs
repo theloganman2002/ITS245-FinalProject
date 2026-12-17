@@ -46,6 +46,16 @@
             tb_notes = new TextBox();
             lb_description = new Label();
             tb_description = new TextBox();
+            lb_DID = new Label();
+            tb_DoctorId = new TextBox();
+            lb_Pname = new Label();
+            tb_ProcedureName = new TextBox();
+            lb_EID = new Label();
+            tb_EncounterID = new TextBox();
+            dateTimePicker1 = new DateTimePicker();
+            DateTime = new Label();
+            cb_status = new ComboBox();
+            lb_status = new Label();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
             SuspendLayout();
@@ -59,7 +69,7 @@
             panel1.Controls.Add(lbl_PtName);
             panel1.Location = new Point(12, 12);
             panel1.Name = "panel1";
-            panel1.Size = new Size(776, 70);
+            panel1.Size = new Size(1270, 70);
             panel1.TabIndex = 0;
             // 
             // label2
@@ -120,7 +130,7 @@
             panel2.Controls.Add(btn_save);
             panel2.Controls.Add(btn_modify);
             panel2.Controls.Add(btn_add);
-            panel2.Location = new Point(553, 97);
+            panel2.Location = new Point(1047, 97);
             panel2.Name = "panel2";
             panel2.Size = new Size(235, 390);
             panel2.TabIndex = 2;
@@ -169,13 +179,13 @@
             lst_procedures.FormattingEnabled = true;
             lst_procedures.Location = new Point(12, 97);
             lst_procedures.Name = "lst_procedures";
-            lst_procedures.Size = new Size(424, 260);
+            lst_procedures.Size = new Size(424, 324);
             lst_procedures.TabIndex = 3;
             lst_procedures.SelectedIndexChanged += Procedures_Load;
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(175, 378);
+            textBox1.Location = new Point(627, 124);
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(228, 39);
             textBox1.TabIndex = 4;
@@ -183,7 +193,7 @@
             // lb_id
             // 
             lb_id.AutoSize = true;
-            lb_id.Location = new Point(12, 385);
+            lb_id.Location = new Point(442, 127);
             lb_id.Name = "lb_id";
             lb_id.Size = new Size(157, 32);
             lb_id.TabIndex = 5;
@@ -223,12 +233,105 @@
             tb_description.Size = new Size(245, 78);
             tb_description.TabIndex = 9;
             // 
+            // lb_DID
+            // 
+            lb_DID.AutoSize = true;
+            lb_DID.Location = new Point(442, 185);
+            lb_DID.Name = "lb_DID";
+            lb_DID.Size = new Size(121, 32);
+            lb_DID.TabIndex = 10;
+            lb_DID.Text = "Doctor ID:";
+            // 
+            // tb_DoctorId
+            // 
+            tb_DoctorId.Location = new Point(569, 185);
+            tb_DoctorId.Name = "tb_DoctorId";
+            tb_DoctorId.Size = new Size(200, 39);
+            tb_DoctorId.TabIndex = 11;
+            // 
+            // lb_Pname
+            // 
+            lb_Pname.AutoSize = true;
+            lb_Pname.Location = new Point(442, 244);
+            lb_Pname.Name = "lb_Pname";
+            lb_Pname.Size = new Size(198, 32);
+            lb_Pname.TabIndex = 12;
+            lb_Pname.Text = "Procedure Name:";
+            // 
+            // tb_ProcedureName
+            // 
+            tb_ProcedureName.Location = new Point(646, 244);
+            tb_ProcedureName.Name = "tb_ProcedureName";
+            tb_ProcedureName.Size = new Size(200, 39);
+            tb_ProcedureName.TabIndex = 13;
+            // 
+            // lb_EID
+            // 
+            lb_EID.AutoSize = true;
+            lb_EID.Location = new Point(442, 299);
+            lb_EID.Name = "lb_EID";
+            lb_EID.Size = new Size(157, 32);
+            lb_EID.TabIndex = 14;
+            lb_EID.Text = "Encounter ID:";
+            // 
+            // tb_EncounterID
+            // 
+            tb_EncounterID.Location = new Point(622, 297);
+            tb_EncounterID.Name = "tb_EncounterID";
+            tb_EncounterID.Size = new Size(200, 39);
+            tb_EncounterID.TabIndex = 15;
+            // 
+            // dateTimePicker1
+            // 
+            dateTimePicker1.Location = new Point(633, 354);
+            dateTimePicker1.Name = "dateTimePicker1";
+            dateTimePicker1.Size = new Size(385, 39);
+            dateTimePicker1.TabIndex = 16;
+            // 
+            // DateTime
+            // 
+            DateTime.AutoSize = true;
+            DateTime.Location = new Point(451, 354);
+            DateTime.Name = "DateTime";
+            DateTime.Size = new Size(176, 32);
+            DateTime.TabIndex = 17;
+            DateTime.Text = "Date and Time:";
+            // 
+            // cb_status
+            // 
+            cb_status.DropDownStyle = ComboBoxStyle.DropDownList;
+            cb_status.FormattingEnabled = true;
+            cb_status.Items.AddRange(new object[] { "Scheduled", "Completed" });
+            cb_status.Location = new Point(545, 419);
+            cb_status.Name = "cb_status";
+            cb_status.Size = new Size(242, 40);
+            cb_status.TabIndex = 18;
+            // 
+            // lb_status
+            // 
+            lb_status.AutoSize = true;
+            lb_status.Location = new Point(456, 427);
+            lb_status.Name = "lb_status";
+            lb_status.Size = new Size(83, 32);
+            lb_status.TabIndex = 19;
+            lb_status.Text = "Status:";
+            // 
             // Procedures
             // 
             AutoScaleDimensions = new SizeF(13F, 32F);
             AutoScaleMode = AutoScaleMode.Font;
             BackColor = SystemColors.GradientActiveCaption;
-            ClientSize = new Size(868, 635);
+            ClientSize = new Size(1294, 635);
+            Controls.Add(lb_status);
+            Controls.Add(cb_status);
+            Controls.Add(DateTime);
+            Controls.Add(dateTimePicker1);
+            Controls.Add(tb_EncounterID);
+            Controls.Add(lb_EID);
+            Controls.Add(tb_ProcedureName);
+            Controls.Add(lb_Pname);
+            Controls.Add(tb_DoctorId);
+            Controls.Add(lb_DID);
             Controls.Add(tb_description);
             Controls.Add(lb_description);
             Controls.Add(tb_notes);
@@ -267,5 +370,15 @@
         private TextBox tb_notes;
         private Label lb_description;
         private TextBox tb_description;
+        private Label lb_DID;
+        private TextBox tb_DoctorId;
+        private Label lb_Pname;
+        private TextBox tb_ProcedureName;
+        private Label lb_EID;
+        private TextBox tb_EncounterID;
+        private DateTimePicker dateTimePicker1;
+        private Label DateTime;
+        private ComboBox cb_status;
+        private Label lb_status;
     }
 }
