@@ -29,6 +29,12 @@ namespace ITS245_FinalProject
 
         private void PatientSelectionForm_Load(object sender, EventArgs e)
         {
+            ActivityTracker.LogActivity(
+            Global.UserID,
+            "PatientSelection",
+            "Opened Patient Selection Form"
+            );
+           
             try
             {
                 using (conn = UtilsConnections.MakeConnectionLocal())

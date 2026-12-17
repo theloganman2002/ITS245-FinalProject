@@ -8,8 +8,9 @@ namespace ITS245_FinalProject.Utils
 {
     public static class UtilsLogin
     {
-        public static bool AuthenticateLogin(MySqlConnection conn, Models.Login login)
+        public static bool AuthenticateLogin(MySqlConnection conn, Models.Login login,out string userID)
         {
+            userID = "";
             using (var cmd = new MySqlCommand("FetchCredentials", conn))
             {
                 // Pass in entered credentials to stored procedure
