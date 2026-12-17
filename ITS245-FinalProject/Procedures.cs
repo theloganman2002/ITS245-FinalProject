@@ -91,6 +91,21 @@ namespace ITS245_FinalProject
             textBox1.BackColor = Color.LightGray;
             tb_description.BackColor = Color.LightGray;
             tb_notes.BackColor = Color.LightGray;
+
+            tb_DoctorId.ReadOnly = true;
+            textBox1.ReadOnly = true;
+            tb_ProcedureName.ReadOnly = true;
+            tb_EncounterID.ReadOnly = true;
+
+            dtp_PerformedDate.Enabled = false;
+            cb_status.Enabled = false;
+
+            tb_DoctorId.BackColor = Color.LightGray;
+            textBox1.BackColor = Color.LightGray;
+            tb_ProcedureName.BackColor = Color.LightGray;
+            tb_EncounterID.BackColor = Color.LightGray;
+
+            cb_status.BackColor = Color.LightGray;
         }
 
         private void UnlockControls()
@@ -102,6 +117,21 @@ namespace ITS245_FinalProject
             textBox1.BackColor = Color.LightGray;
             tb_description.BackColor = Color.White;
             tb_notes.BackColor = Color.White;
+
+            tb_DoctorId.ReadOnly = false;
+            textBox1.ReadOnly = false;
+            tb_ProcedureName.ReadOnly = false;
+            tb_EncounterID.ReadOnly = false;
+
+            dtp_PerformedDate.Enabled = true;
+            cb_status.Enabled = true;
+
+            tb_DoctorId.BackColor = Color.White;
+            textBox1.BackColor = Color.White;
+            tb_ProcedureName.BackColor = Color.White;
+            tb_EncounterID.BackColor = Color.White;
+
+            cb_status.BackColor = Color.White;
         }
 
         private void ClearFields()

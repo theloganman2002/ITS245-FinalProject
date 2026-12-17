@@ -52,7 +52,7 @@
             tb_ProcedureName = new TextBox();
             lb_EID = new Label();
             tb_EncounterID = new TextBox();
-            dateTimePicker1 = new DateTimePicker();
+            dtp_PerformedDate = new DateTimePicker();
             DateTime = new Label();
             cb_status = new ComboBox();
             lb_status = new Label();
@@ -281,12 +281,12 @@
             tb_EncounterID.Size = new Size(200, 39);
             tb_EncounterID.TabIndex = 15;
             // 
-            // dateTimePicker1
+            // dtp_PerformedDate
             // 
-            dateTimePicker1.Location = new Point(633, 354);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(385, 39);
-            dateTimePicker1.TabIndex = 16;
+            dtp_PerformedDate.Location = new Point(633, 354);
+            dtp_PerformedDate.Name = "dtp_PerformedDate";
+            dtp_PerformedDate.Size = new Size(385, 39);
+            dtp_PerformedDate.TabIndex = 16;
             // 
             // DateTime
             // 
@@ -325,7 +325,7 @@
             Controls.Add(lb_status);
             Controls.Add(cb_status);
             Controls.Add(DateTime);
-            Controls.Add(dateTimePicker1);
+            Controls.Add(dtp_PerformedDate);
             Controls.Add(tb_EncounterID);
             Controls.Add(lb_EID);
             Controls.Add(tb_ProcedureName);
@@ -376,7 +376,7 @@
         private TextBox tb_ProcedureName;
         private Label lb_EID;
         private TextBox tb_EncounterID;
-        private DateTimePicker dateTimePicker1;
+        private DateTimePicker dtp_PerformedDate;
         private Label DateTime;
         private ComboBox cb_status;
         private Label lb_status;
