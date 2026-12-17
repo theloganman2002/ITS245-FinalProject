@@ -389,7 +389,8 @@ namespace ITS245_FinalProject
             }
             else
             {
-                MessageBox.Show("Please select a valid operation (Add or Modify) before saving.");
+                MessageBox.Show("Cannot save changes in view mode.");
+                return;
             }
         }
     }

@@ -48,7 +48,7 @@ namespace ITS245_FinalProject
             }
 
             FormMode = 0; // View mode
-            // LockControls();
+            LockControls();
         }
 
         private void btn_SelectPatient_Click(object sender, EventArgs e)
@@ -272,6 +272,11 @@ namespace ITS245_FinalProject
                 {
                     MessageBox.Show(ex.Message);
                 }
+            }
+            else
+            {
+                MessageBox.Show("Cannot save changes in view mode.");
+                return;
             }
         }
     }

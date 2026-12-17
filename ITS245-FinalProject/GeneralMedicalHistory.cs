@@ -380,6 +380,11 @@ namespace ITS245_FinalProject
                     MessageBox.Show(ex.Message);
                 }
             }
+            else
+            {
+                MessageBox.Show("Cannot save changes in view mode.");
+                return;
+            }
         }
     }
 }
