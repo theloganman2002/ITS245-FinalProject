@@ -1,4 +1,7 @@
-﻿using MySql.Data.MySqlClient;
+﻿using ITS245_FinalProject.Models;
+using ITS245_FinalProject.Utils;
+using MySql.Data.MySqlClient;
+using Org.BouncyCastle.Asn1.Cmp;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -6,8 +9,6 @@ using System.Data;
 using System.Drawing;
 using System.Text;
 using System.Windows.Forms;
-using ITS245_FinalProject.Models;
-using ITS245_FinalProject.Utils;
 
 namespace ITS245_FinalProject
 {
@@ -90,6 +91,21 @@ namespace ITS245_FinalProject
             textBox1.BackColor = Color.LightGray;
             tb_description.BackColor = Color.LightGray;
             tb_notes.BackColor = Color.LightGray;
+
+            tb_DoctorId.ReadOnly = true;
+            textBox1.ReadOnly = true;
+            tb_ProcedureName.ReadOnly = true;
+            tb_EncounterID.ReadOnly = true;
+
+            dtp_PerformedDate.Enabled = false;
+            cb_status.Enabled = false;
+
+            tb_DoctorId.BackColor = Color.LightGray;
+            textBox1.BackColor = Color.LightGray;
+            tb_ProcedureName.BackColor = Color.LightGray;
+            tb_EncounterID.BackColor = Color.LightGray;
+
+            cb_status.BackColor = Color.LightGray;
         }
 
         private void UnlockControls()
@@ -101,6 +117,21 @@ namespace ITS245_FinalProject
             textBox1.BackColor = Color.LightGray;
             tb_description.BackColor = Color.White;
             tb_notes.BackColor = Color.White;
+
+            tb_DoctorId.ReadOnly = false;
+            textBox1.ReadOnly = false;
+            tb_ProcedureName.ReadOnly = false;
+            tb_EncounterID.ReadOnly = false;
+
+            dtp_PerformedDate.Enabled = true;
+            cb_status.Enabled = true;
+
+            tb_DoctorId.BackColor = Color.White;
+            textBox1.BackColor = Color.White;
+            tb_ProcedureName.BackColor = Color.White;
+            tb_EncounterID.BackColor = Color.White;
+
+            cb_status.BackColor = Color.White;
         }
 
         private void ClearFields()
@@ -108,6 +139,8 @@ namespace ITS245_FinalProject
             textBox1.Text = "";
             tb_description.Text = "";
             tb_notes.Text = "";
+
+            cb_status.SelectedIndex = -1;
         }
 
         private void PopulateFields(DataRow row)
