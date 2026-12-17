@@ -110,6 +110,106 @@ namespace ITS245_FinalProject
             }
         }
 
+        private void LockControls()
+        {
+            tb_Citizen.ReadOnly = true;
+            tb_City.ReadOnly = true;
+            tb_Country.ReadOnly = true;
+            tb_Email.ReadOnly = true;
+            tb_Emergency.ReadOnly = true;
+            tb_Employment.ReadOnly = true;
+            tb_Ethnicity.ReadOnly = true;
+            tb_FName.ReadOnly = true;
+            tb_Gender.ReadOnly = true;
+            tb_HosptialMR.ReadOnly = true;
+            tb_LName.ReadOnly = true;
+            tb_Married.ReadOnly = true;
+            tb_MI.ReadOnly = true;
+            tb_Phone.ReadOnly = true;
+            tb_Primary.ReadOnly = true;
+            tb_Referral.ReadOnly = true;
+            tb_Religion.ReadOnly = true;
+            tb_SSN.ReadOnly = true;
+            tb_State.ReadOnly = true;
+            tb_StreetAddy.ReadOnly = true;
+            tb_Zip.ReadOnly = true;
+        }
+
+        private void UnlockControls()
+        {
+            tb_Citizen.ReadOnly = true;
+            tb_City.ReadOnly = true;
+            tb_Country.ReadOnly = true;
+            tb_Email.ReadOnly = true;
+            tb_Emergency.ReadOnly = true;
+            tb_Employment.ReadOnly = true;
+            tb_Ethnicity.ReadOnly = true;
+            tb_FName.ReadOnly = true;
+            tb_Gender.ReadOnly = true;
+            tb_HosptialMR.ReadOnly = true;
+            tb_LName.ReadOnly = true;
+            tb_Married.ReadOnly = true;
+            tb_MI.ReadOnly = true;
+            tb_Phone.ReadOnly = true;
+            tb_Primary.ReadOnly = true;
+            tb_Referral.ReadOnly = true;
+            tb_Religion.ReadOnly = true;
+            tb_SSN.ReadOnly = true;
+            tb_State.ReadOnly = true;
+            tb_StreetAddy.ReadOnly = true;
+            tb_Zip.ReadOnly = true;
+        }
+
+        private void ClearFields()
+        {
+            tb_Citizen.Text = "";
+            tb_City.Text = "";
+            tb_Country.Text = "";
+            tb_Email.Text = "";
+            tb_Emergency.Text = "";
+            tb_Employment.Text = "";
+            tb_Ethnicity.Text = "";
+            tb_FName.Text = "";
+            tb_Gender.Text = "";
+            tb_HosptialMR.Text = "";
+            tb_LName.Text = "";
+            tb_Married.Text = "";
+            tb_MI.Text = "";
+            tb_Phone.Text = "";
+            tb_Primary.Text = "";
+            tb_Referral.Text = "";
+            tb_Religion.Text = "";
+            tb_SSN.Text = "";
+            tb_State.Text = "";
+            tb_StreetAddy.Text = "";
+            tb_Zip.Text = "";
+        }
+
+        private void PopulateFields(DataRow row)
+        {
+            tb_Citizen.Text = "";
+            tb_City.Text = "";
+            tb_Country.Text = "";
+            tb_Email.Text = "";
+            tb_Emergency.Text = "";
+            tb_Employment.Text = "";
+            tb_Ethnicity.Text = "";
+            tb_FName.Text = "";
+            tb_Gender.Text = "";
+            tb_HosptialMR.Text = "";
+            tb_LName.Text = "";
+            tb_Married.Text = "";
+            tb_MI.Text = "";
+            tb_Phone.Text = "";
+            tb_Primary.Text = "";
+            tb_Referral.Text = "";
+            tb_Religion.Text = "";
+            tb_SSN.Text = "";
+            tb_State.Text = "";
+            tb_StreetAddy.Text = "";
+            tb_Zip.Text = "";
+        }
+
         private void btn_add_Click(object sender, EventArgs e)
         {
 
