@@ -60,6 +60,8 @@ namespace ITS245_FinalProject.Utils
                 cmd.Parameters.AddWithValue("@MARITAL", patient.MaritalStatus);
                 cmd.Parameters.AddWithValue("@EMPLOY", patient.EmploymentStatus);
                 cmd.Parameters.AddWithValue("@REFERRAL_", patient.Referral);
+                // Add would've worked during presentation if this wasn't missing...
+                cmd.Parameters.AddWithValue("@PRIMARY_", patient.CurrentPrimaryHCPId);
 
                 if (conn.State != ConnectionState.Open) conn.Open();
                 cmd.ExecuteNonQuery();
