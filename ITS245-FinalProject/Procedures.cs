@@ -139,7 +139,11 @@ namespace ITS245_FinalProject
             textBox1.Text = "";
             tb_description.Text = "";
             tb_notes.Text = "";
+            tb_DoctorId.Text = "";
+            tb_ProcedureName.Text = "";
+            tb_EncounterID.Text = "";
 
+            dtp_PerformedDate.Value = System.DateTime.Now;
             cb_status.SelectedIndex = -1;
         }
 
@@ -148,6 +152,19 @@ namespace ITS245_FinalProject
             textBox1.Text = row["PatientProcedureId"].ToString();
             tb_description.Text = row["ProcedureDescription"].ToString();
             tb_notes.Text = row["Notes"].ToString();
+            tb_DoctorId.Text = row["DoctorId"].ToString();
+
+            tb_ProcedureName.Text = row["ProcedureName"].ToString();
+
+            tb_EncounterID.Text = row["EncounterId"].ToString();
+
+            if (row["PerformedDate"] != DBNull.Value)
+            {
+                dtp_PerformedDate.Value =
+                    Convert.ToDateTime(row["PerformedDate"]);
+            }
+
+            cb_status.Text = row["Status"].ToString();
         }
 
         private void btn_add_Click(object sender, EventArgs e)
