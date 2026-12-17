@@ -166,8 +166,14 @@ namespace ITS245_FinalProject
 
         private void dataGridView1_SelectionChanged(object sender, EventArgs e)
         {
-            if (dataGridView1.SelectedRows.Count == 0) return;
-            if (FormMode == 1 || FormMode == 2) return; // don't overwrite while adding/editing
+            if (dataGridView1.SelectedRows.Count == 0)
+            {
+                return;
+            }
+            if (FormMode == 1 || FormMode == 2)
+            {
+                return;
+            }
 
             DataRow row = ((DataRowView)dataGridView1.SelectedRows[0].DataBoundItem).Row;
             PopulateFields(row);

@@ -229,7 +229,7 @@ namespace ITS245_FinalProject
                 MessageBox.Show("Please select a record to modify.");
                 return;
             }
-
+            
             DataRow row = ((DataRowView)dataGridView1.CurrentRow.DataBoundItem).Row;
 
             FormMode = 2; // Modify mode
