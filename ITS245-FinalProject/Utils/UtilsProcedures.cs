@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Data;
 using System.Text;
+using ITS245_FinalProject.Models;
 
 namespace ITS245_FinalProject.Utils
 {
@@ -24,7 +25,7 @@ namespace ITS245_FinalProject.Utils
             return dt;
         }
 
-        public static void InsertProcedureSP(MySqlConnection conn, Procedure procedure)
+        public static void InsertProcedure(MySqlConnection conn, Procedure procedure)
         {
             using (var cmd = new MySqlCommand("InsertProcedure", conn))
             {
@@ -45,7 +46,7 @@ namespace ITS245_FinalProject.Utils
             }
         }
 
-        public static void UpdateProcedureSP(MySqlConnection conn, Procedure procedure)
+        public static void UpdateProcedure(MySqlConnection conn, Procedure procedure)
         {
             using (var cmd = new MySqlCommand("UpdateProcedure", conn))
             {
@@ -67,7 +68,7 @@ namespace ITS245_FinalProject.Utils
             }
         }
 
-        public static void DeleteProcedureSP(MySqlConnection conn, Procedure procedure)
+        public static void DeleteProcedure(MySqlConnection conn, Procedure procedure)
         {
             using (var cmd = new MySqlCommand("DeleteProcedure", conn))
             {

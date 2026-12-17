@@ -110,6 +110,7 @@
             btn_add.TabIndex = 1;
             btn_add.Text = "Add";
             btn_add.UseVisualStyleBackColor = true;
+            btn_add.Click += btn_add_Click;
             // 
             // panel2
             // 
@@ -132,6 +133,7 @@
             btn_delete.TabIndex = 5;
             btn_delete.Text = "Delete";
             btn_delete.UseVisualStyleBackColor = true;
+            btn_delete.Click += btn_delete_Click;
             // 
             // btn_undo
             // 
@@ -141,6 +143,7 @@
             btn_undo.TabIndex = 4;
             btn_undo.Text = "Undo";
             btn_undo.UseVisualStyleBackColor = true;
+            btn_undo.Click += btn_undo_Click;
             // 
             // btn_save
             // 
@@ -159,6 +162,7 @@
             btn_modify.TabIndex = 2;
             btn_modify.Text = "Modify";
             btn_modify.UseVisualStyleBackColor = true;
+            btn_modify.Click += btn_modify_Click;
             // 
             // lst_procedures
             // 
@@ -167,6 +171,7 @@
             lst_procedures.Name = "lst_procedures";
             lst_procedures.Size = new Size(424, 260);
             lst_procedures.TabIndex = 3;
+            lst_procedures.SelectedIndexChanged += Procedures_Load;
             // 
             // textBox1
             // 
