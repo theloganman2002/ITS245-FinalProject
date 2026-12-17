@@ -57,7 +57,6 @@ namespace ITS245_FinalProject.Utils
                 cmd.Parameters.AddWithValue("@GENDER_", patient.Gender);
                 cmd.Parameters.AddWithValue("@ETHNIC", patient.EthnicAssociation);
                 cmd.Parameters.AddWithValue("@RELIGION_", patient.Religion);
-                cmd.Parameters.AddWithValue("@pid", patient.SSN);
                 cmd.Parameters.AddWithValue("@MARITAL", patient.MaritalStatus);
                 cmd.Parameters.AddWithValue("@EMPLOY", patient.EmploymentStatus);
                 cmd.Parameters.AddWithValue("@REFERRAL_", patient.Referral);
@@ -90,10 +89,10 @@ namespace ITS245_FinalProject.Utils
                 cmd.Parameters.AddWithValue("@GENDER_", patient.Gender);
                 cmd.Parameters.AddWithValue("@ETHNIC", patient.EthnicAssociation);
                 cmd.Parameters.AddWithValue("@RELIGION_", patient.Religion);
-                cmd.Parameters.AddWithValue("@pid", patient.SSN);
                 cmd.Parameters.AddWithValue("@MARITAL", patient.MaritalStatus);
                 cmd.Parameters.AddWithValue("@EMPLOY", patient.EmploymentStatus);
                 cmd.Parameters.AddWithValue("@REFERRAL_", patient.Referral);
+                cmd.Parameters.AddWithValue("@PRIMARY_", patient.CurrentPrimaryHCPId);
 
                 if (conn.State != ConnectionState.Open) conn.Open();
                 cmd.ExecuteNonQuery();

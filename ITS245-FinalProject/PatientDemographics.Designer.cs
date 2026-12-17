@@ -30,7 +30,7 @@
         {
             lb_FName = new Label();
             lb_LName = new Label();
-            tb_HosptialMR = new TextBox();
+            tb_HospitalMR = new TextBox();
             tb_LName = new TextBox();
             tb_FName = new TextBox();
             panel1 = new Panel();
@@ -115,13 +115,13 @@
             lb_LName.TabIndex = 2;
             lb_LName.Text = "Last Name:";
             // 
-            // tb_HosptialMR
+            // tb_HospitalMR
             // 
-            tb_HosptialMR.Location = new Point(100, 138);
-            tb_HosptialMR.Margin = new Padding(2, 1, 2, 1);
-            tb_HosptialMR.Name = "tb_HosptialMR";
-            tb_HosptialMR.Size = new Size(110, 23);
-            tb_HosptialMR.TabIndex = 5;
+            tb_HospitalMR.Location = new Point(100, 138);
+            tb_HospitalMR.Margin = new Padding(2, 1, 2, 1);
+            tb_HospitalMR.Name = "tb_HospitalMR";
+            tb_HospitalMR.Size = new Size(110, 23);
+            tb_HospitalMR.TabIndex = 5;
             // 
             // tb_LName
             // 
@@ -324,7 +324,7 @@
             label3.Name = "label3";
             label3.Size = new Size(83, 19);
             label3.TabIndex = 40;
-            label3.Text = "HosptialMR:";
+            label3.Text = "HospitalMR:";
             // 
             // tb_MI
             // 
@@ -712,7 +712,7 @@
             Controls.Add(panel1);
             Controls.Add(tb_FName);
             Controls.Add(tb_LName);
-            Controls.Add(tb_HosptialMR);
+            Controls.Add(tb_HospitalMR);
             Controls.Add(lb_LName);
             Controls.Add(lb_FName);
             Margin = new Padding(2, 1, 2, 1);
@@ -731,7 +731,7 @@
         #endregion
         private Label lb_FName;
         private Label lb_LName;
-        private TextBox tb_HosptialMR;
+        private TextBox tb_HospitalMR;
         private TextBox tb_LName;
         private TextBox tb_FName;
         private Panel panel1;

@@ -126,7 +126,7 @@ namespace ITS245_FinalProject
             tb_Ethnicity.ReadOnly = true;
             tb_FName.ReadOnly = true;
             tb_Gender.ReadOnly = true;
-            tb_HosptialMR.ReadOnly = true;
+            tb_HospitalMR.ReadOnly = true;
             tb_LName.ReadOnly = true;
             tb_Married.ReadOnly = true;
             tb_MI.ReadOnly = true;
@@ -151,7 +151,7 @@ namespace ITS245_FinalProject
             tb_Ethnicity.ReadOnly = false;
             tb_FName.ReadOnly = false;
             tb_Gender.ReadOnly = false;
-            tb_HosptialMR.ReadOnly = false;
+            tb_HospitalMR.ReadOnly = false;
             tb_LName.ReadOnly = false;
             tb_Married.ReadOnly = false;
             tb_MI.ReadOnly = false;
@@ -176,7 +176,7 @@ namespace ITS245_FinalProject
             tb_Ethnicity.Text = "";
             tb_FName.Text = "";
             tb_Gender.Text = "";
-            tb_HosptialMR.Text = "";
+            tb_HospitalMR.Text = "";
             tb_LName.Text = "";
             tb_Married.Text = "";
             tb_MI.Text = "";
@@ -193,28 +193,35 @@ namespace ITS245_FinalProject
         private void PopulateFields(DataRow row)
         {
             tb_Citizen.Text = row["Citizenship"].ToString();
-            tb_City.Text = row["City"].ToString();
+            tb_City.Text = row["HomeCity"].ToString();
             tb_Country.Text = row["Country"].ToString();
             tb_Email.Text = row["EmailAddress"].ToString();
-            tb_Emergency.Text = row["EmergencyPhone"].ToString();
+            tb_Emergency.Text = row["EmergencyPhoneNumber"].ToString();
             tb_Employment.Text = row["Citizenship"].ToString();
             tb_Ethnicity.Text = row["EthnicAssociation"].ToString();
             tb_FName.Text = row["PtFirstName"].ToString();
             tb_Gender.Text = row["Gender"].ToString();
-            tb_HosptialMR.Text = row["HosptialMR"].ToString();
-            tb_LName.Text = row["City"].ToString();
-            tb_Married.Text = row["City"].ToString();
-            tb_MI.Text = row["City"].ToString();
-            tb_Phone.Text = row["City"].ToString();
-            tb_Primary.Text = row["City"].ToString();
-            tb_Referral.Text = row["City"].ToString();
-            tb_Religion.Text = row["City"].ToString();
-            tb_SSN.Text = row["City"].ToString();
-            tb_State.Text = row["City"].ToString();
-            tb_StreetAddy.Text = row["City"].ToString();
-            tb_Zip.Text = row["City"].ToString();
+            tb_HospitalMR.Text = row["HospitalMR"].ToString();
+            tb_LName.Text = row["PtLastName"].ToString();
+            tb_Married.Text = row["MaritalStatus"].ToString();
+            tb_MI.Text = row["PtMiddleInitial"].ToString();
+            tb_Phone.Text = row["PtHomePhone"].ToString();
+            tb_Primary.Text = row["CurrentPrimaryHCPId"].ToString();
+            tb_Referral.Text = row["Referral"].ToString();
+            tb_Religion.Text = row["Religion"].ToString();
+            tb_SSN.Text = row["SSN"].ToString();
+            tb_State.Text = row["HomeState"].ToString();
+            tb_StreetAddy.Text = row["HomeAddress"].ToString();
+            tb_Zip.Text = row["HomeZip"].ToString();
 
-            dt_DOB.Value = Convert.ToDateTime(row["DOB"]);
+            if (row["DOB"] != DBNull.Value)
+            {
+                dt_DOB.Value = Convert.ToDateTime(row["DOB"]);
+            }
+            else
+            {
+                return;
+            }
         }
 
         private void btn_add_Click(object sender, EventArgs e)
@@ -270,6 +277,8 @@ namespace ITS245_FinalProject
 
         private void btn_save_Click(object sender, EventArgs e)
         {
+            DateTime DOB = dt_DOB.Value;
+
             if (FormMode == 1) // Add Mode
             {
                 try
@@ -285,7 +294,7 @@ namespace ITS245_FinalProject
                         EthnicAssociation = tb_Ethnicity.Text,
                         PtFirstName = tb_FName.Text,
                         Gender = tb_Gender.Text,
-                        HospitalMR = tb_HosptialMR.Text,
+                        HospitalMR = tb_HospitalMR.Text,
                         PtLastName = tb_LName.Text,
                         MaritalStatus = tb_Married.Text,
                         PtMiddleInitial = tb_MI.Text,
@@ -296,7 +305,8 @@ namespace ITS245_FinalProject
                         SSN = tb_SSN.Text,
                         HomeState = tb_State.Text,
                         HomeAddress = tb_StreetAddy.Text,
-                        HomeZip = tb_Zip.Text
+                        HomeZip = tb_Zip.Text,
+                        DOB = DOB
                     };
                     UtilsPatient.InsertPatientSP(conn, newPatient);
 
@@ -317,37 +327,41 @@ namespace ITS245_FinalProject
             {
                 try
                 {
-                    Patient modPatient = new Patient()
-                    {
-                        PatientID = Global.PID,
-                        Citizenship = tb_Citizen.Text,
-                        HomeCity = tb_City.Text,
-                        Country = tb_Country.Text,
-                        EmailAddress = tb_Email.Text,
-                        EmergencyPhoneNumber = tb_Emergency.Text,
-                        EmploymentStatus = tb_Employment.Text,
-                        EthnicAssociation = tb_Ethnicity.Text,
-                        PtFirstName = tb_FName.Text,
-                        Gender = tb_Gender.Text,
-                        HospitalMR = tb_HosptialMR.Text,
-                        PtLastName = tb_LName.Text,
-                        MaritalStatus = tb_Married.Text,
-                        PtMiddleInitial = tb_MI.Text,
-                        PtHomePhone = tb_Phone.Text,
-                        CurrentPrimaryHCPId = tb_Primary.Text,
-                        Referral = tb_Referral.Text,
-                        Religion = tb_Religion.Text,
-                        SSN = tb_SSN.Text,
-                        HomeState = tb_State.Text,
-                        HomeAddress = tb_StreetAddy.Text,
-                        HomeZip = tb_Zip.Text
-                    };
-                    UtilsPatient.UpdatePatientSP(conn, modPatient);
-
                     using (conn = UtilsConnections.MakeConnectionLocal())
                     {
-                        dt = UtilsPatient.GetPatientDemographicsSP(conn);
-                        dataGridView1.DataSource = dt;
+                        Patient modPatient = new Patient()
+                        {
+                            PatientID = Global.PID,
+                            Citizenship = tb_Citizen.Text,
+                            HomeCity = tb_City.Text,
+                            Country = tb_Country.Text,
+                            EmailAddress = tb_Email.Text,
+                            EmergencyPhoneNumber = tb_Emergency.Text,
+                            EmploymentStatus = tb_Employment.Text,
+                            EthnicAssociation = tb_Ethnicity.Text,
+                            PtFirstName = tb_FName.Text,
+                            Gender = tb_Gender.Text,
+                            HospitalMR = tb_HospitalMR.Text,
+                            PtLastName = tb_LName.Text,
+                            MaritalStatus = tb_Married.Text,
+                            PtMiddleInitial = tb_MI.Text,
+                            PtHomePhone = tb_Phone.Text,
+                            CurrentPrimaryHCPId = tb_Primary.Text,
+                            Referral = tb_Referral.Text,
+                            Religion = tb_Religion.Text,
+                            SSN = tb_SSN.Text,
+                            HomeState = tb_State.Text,
+                            HomeAddress = tb_StreetAddy.Text,
+                            HomeZip = tb_Zip.Text,
+                            DOB = DOB
+                        };
+                        UtilsPatient.UpdatePatientSP(conn, modPatient);
+
+                        using (conn = UtilsConnections.MakeConnectionLocal())
+                        {
+                            dt = UtilsPatient.GetPatientDemographicsSP(conn);
+                            dataGridView1.DataSource = dt;
+                        }
                     }
                     LockControls();
                     FormMode = 0;
