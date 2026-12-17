@@ -34,7 +34,8 @@ namespace ITS245_FinalProject
             "PatientSelection",
             "Opened Patient Selection Form"
             );
-           
+
+            Global.PID = 0;
             try
             {
                 using (conn = UtilsConnections.MakeConnectionLocal())
@@ -65,23 +66,15 @@ namespace ITS245_FinalProject
 
         private void btn_Demographics_Click(object sender, EventArgs e)
         {
-            if (Global.PID == 0)
+            try
             {
-                MessageBox.Show("Please select a patient first.");
-                return;
+                Form form = new PatientDemographics();
+                form.Show();
+                this.Hide();
             }
-            else
+            catch (Exception ex)
             {
-                try
-                {
-                    Form form = new PatientDemographics();
-                    form.Show();
-                    this.Hide();
-                }
-                catch (Exception ex)
-                {
-                    MessageBox.Show(ex.Message);
-                }
+                MessageBox.Show(ex.Message);
             }
         }
 

@@ -72,7 +72,7 @@
             label14 = new Label();
             tb_SSN = new TextBox();
             label15 = new Label();
-            dateTimePicker1 = new DateTimePicker();
+            dt_DOB = new DateTimePicker();
             label16 = new Label();
             tb_Gender = new TextBox();
             label17 = new Label();
@@ -528,12 +528,12 @@
             label15.TabIndex = 62;
             label15.Text = "DOB:";
             // 
-            // dateTimePicker1
+            // dt_DOB
             // 
-            dateTimePicker1.Location = new Point(427, 138);
-            dateTimePicker1.Name = "dateTimePicker1";
-            dateTimePicker1.Size = new Size(200, 23);
-            dateTimePicker1.TabIndex = 63;
+            dt_DOB.Location = new Point(427, 138);
+            dt_DOB.Name = "dt_DOB";
+            dt_DOB.Size = new Size(200, 23);
+            dt_DOB.TabIndex = 63;
             // 
             // label16
             // 
@@ -681,7 +681,7 @@
             Controls.Add(label17);
             Controls.Add(tb_Gender);
             Controls.Add(label16);
-            Controls.Add(dateTimePicker1);
+            Controls.Add(dt_DOB);
             Controls.Add(label15);
             Controls.Add(tb_SSN);
             Controls.Add(label14);
@@ -773,7 +773,7 @@
         private Label label14;
         private TextBox tb_SSN;
         private Label label15;
-        private DateTimePicker dateTimePicker1;
+        private DateTimePicker dt_DOB;
         private Label label16;
         private TextBox tb_Gender;
         private Label label17;

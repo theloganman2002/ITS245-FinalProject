@@ -33,5 +33,83 @@ namespace ITS245_FinalProject.Utils
             da.Fill(dt);
             return dt;
         }
+
+        public static void InsertPatientSP(MySqlConnection conn, Patient patient)
+        {
+            using (var cmd = new MySqlCommand("AddPatientSP", conn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@HOSPITAL_MR", patient.HospitalMR);
+                cmd.Parameters.AddWithValue("@LAST_NAME", patient.PtLastName);
+                cmd.Parameters.AddWithValue("@FIRST_NAME", patient.PtFirstName);
+                cmd.Parameters.AddWithValue("@MI", patient.PtMiddleInitial);
+                cmd.Parameters.AddWithValue("@ADDRESS", patient.HomeAddress);
+                cmd.Parameters.AddWithValue("@CITY", patient.HomeCity);
+                cmd.Parameters.AddWithValue("@STATE", patient.HomeState);
+                cmd.Parameters.AddWithValue("@ZIP", patient.HomeZip);
+                cmd.Parameters.AddWithValue("@COUNTRY_", patient.Country);
+                cmd.Parameters.AddWithValue("@CITIZEN", patient.Citizenship);
+                cmd.Parameters.AddWithValue("@HOMEPHONE", patient.PtHomePhone);
+                cmd.Parameters.AddWithValue("@EMERGENPHONE", patient.EmergencyPhoneNumber);
+                cmd.Parameters.AddWithValue("@EMAIL", patient.EmailAddress);
+                cmd.Parameters.AddWithValue("@SSN_", patient.SSN);
+                cmd.Parameters.AddWithValue("@DOB_", patient.DOB);
+                cmd.Parameters.AddWithValue("@GENDER_", patient.Gender);
+                cmd.Parameters.AddWithValue("@ETHNIC", patient.EthnicAssociation);
+                cmd.Parameters.AddWithValue("@RELIGION_", patient.Religion);
+                cmd.Parameters.AddWithValue("@pid", patient.SSN);
+                cmd.Parameters.AddWithValue("@MARITAL", patient.MaritalStatus);
+                cmd.Parameters.AddWithValue("@EMPLOY", patient.EmploymentStatus);
+                cmd.Parameters.AddWithValue("@REFERRAL_", patient.Referral);
+
+                if (conn.State != ConnectionState.Open) conn.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
+        public static void UpdatePatientSP(MySqlConnection conn, Patient patient)
+        {
+            using (var cmd = new MySqlCommand("ModifyPatientSP", conn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@pid", patient.PatientID);
+                cmd.Parameters.AddWithValue("@HOSPITAL_MR", patient.HospitalMR);
+                cmd.Parameters.AddWithValue("@LAST_NAME", patient.PtLastName);
+                cmd.Parameters.AddWithValue("@FIRST_NAME", patient.PtFirstName);
+                cmd.Parameters.AddWithValue("@MI", patient.PtMiddleInitial);
+                cmd.Parameters.AddWithValue("@ADDRESS", patient.HomeAddress);
+                cmd.Parameters.AddWithValue("@CITY", patient.HomeCity);
+                cmd.Parameters.AddWithValue("@STATE", patient.HomeState);
+                cmd.Parameters.AddWithValue("@ZIP", patient.HomeZip);
+                cmd.Parameters.AddWithValue("@COUNTRY_", patient.Country);
+                cmd.Parameters.AddWithValue("@CITIZEN", patient.Citizenship);
+                cmd.Parameters.AddWithValue("@HOMEPHONE", patient.PtHomePhone);
+                cmd.Parameters.AddWithValue("@EMERGENPHONE", patient.EmergencyPhoneNumber);
+                cmd.Parameters.AddWithValue("@EMAIL", patient.EmailAddress);
+                cmd.Parameters.AddWithValue("@SSN_", patient.SSN);
+                cmd.Parameters.AddWithValue("@DOB_", patient.DOB);
+                cmd.Parameters.AddWithValue("@GENDER_", patient.Gender);
+                cmd.Parameters.AddWithValue("@ETHNIC", patient.EthnicAssociation);
+                cmd.Parameters.AddWithValue("@RELIGION_", patient.Religion);
+                cmd.Parameters.AddWithValue("@pid", patient.SSN);
+                cmd.Parameters.AddWithValue("@MARITAL", patient.MaritalStatus);
+                cmd.Parameters.AddWithValue("@EMPLOY", patient.EmploymentStatus);
+                cmd.Parameters.AddWithValue("@REFERRAL_", patient.Referral);
+
+                if (conn.State != ConnectionState.Open) conn.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
+
+        public static void DeletePatientSP(MySqlConnection conn)
+        {
+            using (var cmd = new MySqlCommand("DeletePatientSP", conn))
+            {
+                cmd.CommandType = CommandType.StoredProcedure;
+                cmd.Parameters.AddWithValue("@pid", Global.PID);
+
+                if (conn.State != ConnectionState.Open) conn.Open();
+                cmd.ExecuteNonQuery();
+            }
+        }
     }
 }
