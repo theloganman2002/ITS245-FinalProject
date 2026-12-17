@@ -1,0 +1,225 @@
+﻿using MySql.Data.MySqlClient;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Text;
+using System.Windows.Forms;
+using ITS245_FinalProject.Models;
+using ITS245_FinalProject.Utils;
+
+namespace ITS245_FinalProject
+{
+    public partial class Procedures : Form
+    {
+        MySqlConnection conn;
+        DataTable dt;
+
+        int FormMode = 0; // 0=View, 1=Add, 2=Modify, 3=Delete
+        public Procedures()
+        {
+            InitializeComponent();
+        }
+
+        public Procedures(Form f)
+        {
+            InitializeComponent();
+            f.Close();
+        }
+
+        private void Procedures_Load(object sender, EventArgs e)
+        {
+            ActivityTracker.LogActivity(
+                Global.UserID,
+                "Procedures",
+                "Visited Procedures Form"
+            );
+
+            try
+            {
+                using (conn = UtilsConnections.MakeConnectionLocal())
+                {
+                    dt = UtilsProcedures.GetProcedures(conn);
+
+                    lst_procedures.DisplayMember = "ProcedureDescription";
+                    lst_procedures.ValueMember = "PatientProcedureId";
+                    lst_procedures.DataSource = dt;
+                }
+
+                lb_PtName2.Text = Global.PID.ToString() + ", " +
+                    Global.FirstName + " " + Global.LastName;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+
+            FormMode = 0; // View mode
+
+            LockControls();
+            lst_procedures.ClearSelected();
+            ClearFields();
+
+
+            if (lst_procedures.SelectedItem == null)
+            {
+                return;
+            }
+
+            if (FormMode == 1 || FormMode == 2 || FormMode == 3)
+            {
+                return;
+            }
+
+            DataRowView row =
+                lst_procedures.SelectedItem as DataRowView;
+
+            if (row != null)
+            {
+                PopulateFields(row.Row);
+            }
+
+        }
+        private void LockControls()
+        {
+            textBox1.ReadOnly = true;
+            tb_description.ReadOnly = true;
+            tb_notes.ReadOnly = true;
+
+            textBox1.BackColor = Color.LightGray;
+            tb_description.BackColor = Color.LightGray;
+            tb_notes.BackColor = Color.LightGray;
+        }
+
+        private void UnlockControls()
+        {
+            textBox1.ReadOnly = true;
+            tb_description.ReadOnly = false;
+            tb_notes.ReadOnly = false;
+
+            textBox1.BackColor = Color.LightGray;
+            tb_description.BackColor = Color.White;
+            tb_notes.BackColor = Color.White;
+        }
+
+        private void ClearFields()
+        {
+            textBox1.Text = "";
+            tb_description.Text = "";
+            tb_notes.Text = "";
+        }
+
+        private void PopulateFields(DataRow row)
+        {
+            textBox1.Text = row["PatientProcedureId"].ToString();
+            tb_description.Text = row["ProcedureDescription"].ToString();
+            tb_notes.Text = row["Notes"].ToString();
+        }
+
+        private void btn_add_Click(object sender, EventArgs e)
+        {
+            FormMode = 1; // Add mode
+
+            lst_procedures.ClearSelected();
+            ClearFields();
+            UnlockControls();
+        }
+
+        private void btn_modify_Click(object sender, EventArgs e)
+        {
+            if (lst_procedures.SelectedItem == null)
+            {
+                MessageBox.Show(
+                    "Please select a procedure to modify.");
+                return;
+            }
+
+            DataRowView row = lst_procedures.SelectedItem as DataRowView;
+
+            if (row == null)
+            {
+                return;
+            }
+
+            FormMode = 2; // Modify mode
+
+            PopulateFields(row.Row);
+            UnlockControls();
+        }
+
+        private void btn_delete_Click(object sender, EventArgs e)
+        {
+            if (lst_procedures.SelectedItem == null)
+            {
+                MessageBox.Show(
+                    "Please select a procedure to delete.");
+                return;
+            }
+
+            DataRowView row = lst_procedures.SelectedItem as DataRowView;
+
+            if (row == null)
+            {
+                return;
+            }
+
+            FormMode = 3; // Delete mode
+
+            PopulateFields(row.Row);
+            LockControls();
+
+            MessageBox.Show(
+                "Click Save to mark this procedure as deleted.");
+        }
+
+        private void btn_undo_Click(object sender, EventArgs e)
+        {
+            FormMode = 0; // View mode
+
+            LockControls();
+            ClearFields();
+
+            try
+            {
+                using (conn = UtilsConnections.MakeConnectionLocal())
+                {
+                    dt = UtilsProcedures.GetProcedures(conn);
+                }
+
+                lst_procedures.DataSource = null;
+                lst_procedures.DisplayMember = "ProcedureDescription";
+                lst_procedures.ValueMember = "PatientProcedureId";
+                lst_procedures.DataSource = dt;
+
+                lst_procedures.ClearSelected();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+        }
+        private void RefreshProcedures()
+        {
+            using (conn = UtilsConnections.MakeConnectionLocal())
+            {
+                dt = UtilsProcedures.GetProcedures(conn);
+            }
+
+            lst_procedures.DataSource = null;
+            lst_procedures.DisplayMember = "ProcedureDescription";
+            lst_procedures.ValueMember = "PatientProcedureId";
+            lst_procedures.DataSource = dt;
+
+            lst_procedures.ClearSelected();
+            ClearFields();
+        }
+
+    }
+}
+
+
+
+
+
+
