@@ -265,8 +265,58 @@ namespace ITS245_FinalProject
             ClearFields();
         }
 
+        private void btn_save_Click(object sender, EventArgs e)
+        {
+            if (FormMode == 0)
+            {
+                MessageBox.Show(
+                    "Cannot save changes in View mode.");
+                return;
+            }
+
+            try
+            {
+                if (FormMode == 1 || FormMode == 2)
+                {
+                    if (string.IsNullOrWhiteSpace(textBox1.Text) ||
+                        string.IsNullOrWhiteSpace(tb_DoctorId.Text) ||
+                        string.IsNullOrWhiteSpace(tb_description.Text) ||
+                        cb_status.SelectedIndex == -1)
+                    {
+                        MessageBox.Show(
+                            "Please complete all required fields.");
+                        return;
+                    }
+                }
+                if (textBox1.Text.Length > 10 ||
+                       tb_DoctorId.Text.Length > 75 ||
+                       tb_ProcedureName.Text.Length > 128 ||
+                       tb_description.Text.Length > 256 ||
+                       tb_notes.Text.Length > 1000)
+                {
+                    MessageBox.Show(
+                        "One or more entries are too long.");
+                    return;
+                }
+
+                int encounterId = 0;
+
+                if (!string.IsNullOrWhiteSpace(tb_EncounterID.Text))
+                {
+                    if (!int.TryParse(
+                        tb_EncounterID.Text, out encounterId))
+                    {
+                        MessageBox.Show(
+                            "Please enter a valid Encounter ID.");
+                        return;
+                    }
+                }
+            }
+        }
+
     }
 }
+            
 
 
 

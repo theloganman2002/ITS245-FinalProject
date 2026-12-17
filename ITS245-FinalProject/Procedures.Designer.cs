@@ -163,6 +163,7 @@
             btn_save.TabIndex = 3;
             btn_save.Text = "Save";
             btn_save.UseVisualStyleBackColor = true;
+            btn_save.Click += btn_save_Click;
             // 
             // btn_modify
             // 
